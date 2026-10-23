@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 365
+#if VK_HEADER_VERSION > 366
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v365)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v365)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
 #endif
 #endif
 
@@ -2521,6 +2521,10 @@ void cleanup_VkGraphicsShaderGroupCreateInfoNV(VkGraphicsShaderGroupCreateInfoNV
 void cleanup_VkHdrMetadataEXT(VkHdrMetadataEXT const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkHdrSmpteSt209450GOOGLE(VkHdrSmpteSt209450GOOGLE const *pData);
+#endif
+
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
 void cleanup_VkHdrVividDynamicMetadataHUAWEI(VkHdrVividDynamicMetadataHUAWEI const *pData);
 #endif
@@ -4564,6 +4568,11 @@ void cleanup_VkPhysicalDeviceGroupProperties(VkPhysicalDeviceGroupProperties con
 
 #if VK_KHR_device_group_creation
 void cleanup_VkPhysicalDeviceGroupPropertiesKHR(VkPhysicalDeviceGroupPropertiesKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *pData);
 #endif
 
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
@@ -8276,6 +8285,11 @@ void cleanup_VkSurfaceCapabilities2KHR(VkSurfaceCapabilities2KHR const *pData);
 #if VK_HEADER_VERSION >= 104 && VK_EXT_full_screen_exclusive
 void cleanup_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     VkSurfaceCapabilitiesFullScreenExclusiveEXT const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *pData);
 #endif
 
 #if (VK_HEADER_VERSION >= 140 && VK_KHR_surface) || (VK_HEADER_VERSION <= 139)
@@ -13093,6 +13107,13 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+  if (pTemp->sType == VK_STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE) {
+    cleanup_VkHdrSmpteSt209450GOOGLE((VkHdrSmpteSt209450GOOGLE const *)pData);
+    return;
+  }
+#endif
+
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
   if (pTemp->sType == VK_STRUCTURE_TYPE_HDR_VIVID_DYNAMIC_METADATA_HUAWEI) {
     cleanup_VkHdrVividDynamicMetadataHUAWEI((VkHdrVividDynamicMetadataHUAWEI const *)pData);
@@ -15759,6 +15780,14 @@ void cleanup_vk_struct(void const *pData) {
 #if VK_VERSION_1_1
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES) {
     cleanup_VkPhysicalDeviceGroupProperties((VkPhysicalDeviceGroupProperties const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE) {
+    cleanup_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(
+        (VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *)pData);
     return;
   }
 #endif
@@ -20513,6 +20542,14 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT) {
     cleanup_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
         (VkSurfaceCapabilitiesFullScreenExclusiveEXT const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+  if (pTemp->sType == VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE) {
+    cleanup_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(
+        (VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *)pData);
     return;
   }
 #endif
@@ -29150,6 +29187,18 @@ void cleanup_VkHdrMetadataEXT(VkHdrMetadataEXT const *pData) {
 }
 #endif
 
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkHdrSmpteSt209450GOOGLE(VkHdrSmpteSt209450GOOGLE const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+
+  // pMetadata - metadataSize
+  free((void *)pData->pMetadata);
+}
+#endif
+
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
 void cleanup_VkHdrVividDynamicMetadataHUAWEI(VkHdrVividDynamicMetadataHUAWEI const *pData) {
   // pNext
@@ -33537,6 +33586,16 @@ void cleanup_VkPhysicalDeviceGroupProperties(VkPhysicalDeviceGroupProperties con
 
 #if VK_KHR_device_group_creation
 void cleanup_VkPhysicalDeviceGroupPropertiesKHR(VkPhysicalDeviceGroupPropertiesKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
@@ -42013,6 +42072,16 @@ void cleanup_VkSurfaceCapabilities2KHR(VkSurfaceCapabilities2KHR const *pData) {
 #if VK_HEADER_VERSION >= 104 && VK_EXT_full_screen_exclusive
 void cleanup_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     VkSurfaceCapabilitiesFullScreenExclusiveEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+void cleanup_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);

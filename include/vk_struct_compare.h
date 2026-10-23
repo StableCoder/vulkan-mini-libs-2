@@ -44,12 +44,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 365
+#if VK_HEADER_VERSION > 366
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v365)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v365)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
 #endif
 #endif
 
@@ -2999,6 +2999,11 @@ bool compare_VkGraphicsShaderGroupCreateInfoNV(VkGraphicsShaderGroupCreateInfoNV
 bool compare_VkHdrMetadataEXT(VkHdrMetadataEXT const *s1, VkHdrMetadataEXT const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkHdrSmpteSt209450GOOGLE(VkHdrSmpteSt209450GOOGLE const *s1,
+                                      VkHdrSmpteSt209450GOOGLE const *s2);
+#endif
+
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
 bool compare_VkHdrVividDynamicMetadataHUAWEI(VkHdrVividDynamicMetadataHUAWEI const *s1,
                                              VkHdrVividDynamicMetadataHUAWEI const *s2);
@@ -5429,6 +5434,12 @@ bool compare_VkPhysicalDeviceGroupProperties(VkPhysicalDeviceGroupProperties con
 #if VK_KHR_device_group_creation
 bool compare_VkPhysicalDeviceGroupPropertiesKHR(VkPhysicalDeviceGroupPropertiesKHR const *s1,
                                                 VkPhysicalDeviceGroupPropertiesKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *s1,
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *s2);
 #endif
 
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
@@ -9861,6 +9872,12 @@ bool compare_VkSurfaceCapabilities2KHR(VkSurfaceCapabilities2KHR const *s1,
 bool compare_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     VkSurfaceCapabilitiesFullScreenExclusiveEXT const *s1,
     VkSurfaceCapabilitiesFullScreenExclusiveEXT const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *s1,
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *s2);
 #endif
 
 #if (VK_HEADER_VERSION >= 140 && VK_KHR_surface) || (VK_HEADER_VERSION <= 139)
@@ -20239,6 +20256,24 @@ bool compare_VkHdrMetadataEXT(VkHdrMetadataEXT const *s1, VkHdrMetadataEXT const
 }
 #endif
 
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkHdrSmpteSt209450GOOGLE(VkHdrSmpteSt209450GOOGLE const *s1,
+                                      VkHdrSmpteSt209450GOOGLE const *s2) {
+  // local, simple types
+  if ((s1->metadataSize != s2->metadataSize) || (s1->powerPreference != s2->powerPreference))
+    return false;
+
+  // non-local members
+
+  // pMetadata - metadataSize
+  if (s1->pMetadata != s2->pMetadata &&
+      (s1->pMetadata == NULL || s2->pMetadata == NULL ||
+       memcmp(s1->pMetadata, s2->pMetadata, s1->metadataSize) != 0))
+    return false;
+  return true;
+}
+#endif
+
 #if VK_HEADER_VERSION >= 301 && VK_HUAWEI_hdr_vivid
 bool compare_VkHdrVividDynamicMetadataHUAWEI(VkHdrVividDynamicMetadataHUAWEI const *s1,
                                              VkHdrVividDynamicMetadataHUAWEI const *s2) {
@@ -26795,6 +26830,18 @@ bool compare_VkPhysicalDeviceGroupPropertiesKHR(VkPhysicalDeviceGroupPropertiesK
   // local, simple types
   if ((s1->physicalDeviceCount != s2->physicalDeviceCount) ||
       (s1->subsetAllocation != s2->subsetAllocation))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE(
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *s1,
+    VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE const *s2) {
+  // local, simple types
+  if ((s1->hdrSmpteSt209450 != s2->hdrSmpteSt209450))
     return false;
 
   return true;
@@ -38352,6 +38399,18 @@ bool compare_VkSurfaceCapabilitiesFullScreenExclusiveEXT(
     VkSurfaceCapabilitiesFullScreenExclusiveEXT const *s2) {
   // local, simple types
   if ((s1->fullScreenExclusiveSupported != s2->fullScreenExclusiveSupported))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 366 && VK_GOOGLE_hdr_smpte_st_209450_metadata
+bool compare_VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE(
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *s1,
+    VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE const *s2) {
+  // local, simple types
+  if ((s1->hdrSmpteSt209450Supported != s2->hdrSmpteSt209450Supported))
     return false;
 
   return true;

@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 365
+#if VK_HEADER_VERSION > 366
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v365)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v365)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
 #endif
 #endif
 
@@ -178,13 +178,13 @@ STecVkSerializationResult vk_parse64(char const *pVkType,
 #include <string.h>
 
 #define cVendorCount sizeof(cVendorList) / sizeof(char const *)
-char const *cVendorList[44] = {
+char const *cVendorList[45] = {
     "IMG",        "AMD",   "AMDX",   "ARM",   "FSL",     "BRCM",       "NXP",     "NV",
     "NVX",        "VIV",   "VSI",    "KDAB",  "ANDROID", "CHROMIUM",   "FUCHSIA", "GGP",
     "GOOGLE",     "QCOM",  "LUNARG", "NZXT",  "SAMSUNG", "SEC",        "TIZEN",   "RENDERDOC",
     "NN",         "MVK",   "KHR",    "KHX",   "EXT",     "MESA",       "INTEL",   "HUAWEI",
     "OHOS",       "VALVE", "QNX",    "JUICE", "FB",      "RASTERGRID", "MSFT",    "SHADY",
-    "FREDEMMOTT", "MTK",   "OPENXR", "MWS",
+    "FREDEMMOTT", "MTK",   "OPENXR", "MWS",   "APEX",
 };
 
 static char const *const VkFramebufferCreateFlagsStrings[2] = {
@@ -3345,22 +3345,24 @@ static uint32_t const VkGpaSqShaderStageFlagsAMDValues[7] = {
     0x00000040, // CS
 };
 
-static char const *const VkAddressCommandFlagsKHRStrings[6] = {
+static char const *const VkAddressCommandFlagsKHRStrings[7] = {
     "PROTECTED",                               // 0x00000001
     "FULLY_BOUND",                             // 0x00000002
     "STORAGE_BUFFER_USAGE",                    // 0x00000004
     "UNKNOWN_STORAGE_BUFFER_USAGE",            // 0x00000008
     "TRANSFORM_FEEDBACK_BUFFER_USAGE",         // 0x00000010
     "UNKNOWN_TRANSFORM_FEEDBACK_BUFFER_USAGE", // 0x00000020
+    "RESERVED_6_BIT_IMG",                      // 0x00000040
 };
 
-static uint32_t const VkAddressCommandFlagsKHRValues[6] = {
+static uint32_t const VkAddressCommandFlagsKHRValues[7] = {
     0x00000001, // PROTECTED
     0x00000002, // FULLY_BOUND
     0x00000004, // STORAGE_BUFFER_USAGE
     0x00000008, // UNKNOWN_STORAGE_BUFFER_USAGE
     0x00000010, // TRANSFORM_FEEDBACK_BUFFER_USAGE
     0x00000020, // UNKNOWN_TRANSFORM_FEEDBACK_BUFFER_USAGE
+    0x00000040, // RESERVED_6_BIT_IMG
 };
 
 static char const *const VkCompositeAlphaFlagsKHRStrings[4] = {
@@ -8975,7 +8977,17 @@ static int32_t const VkOutOfBandQueueTypeNVValues[2] = {
     1, // PRESENT
 };
 
-static char const *const VkVendorIdStrings[9] = {
+static char const *const VkHdrSmpteSt209450PowerPreferenceGOOGLEStrings[2] = {
+    "VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_COLOR_ACCURACY", // 0
+    "VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_LOW_POWER",      // 1
+};
+
+static int32_t const VkHdrSmpteSt209450PowerPreferenceGOOGLEValues[2] = {
+    0, // VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_COLOR_ACCURACY
+    1, // VK_HDR_SMPTE_ST_209450_POWER_PREFERENCE_LOW_POWER
+};
+
+static char const *const VkVendorIdStrings[10] = {
     "VIV",      // 0x10001
     "VSI",      // 0x10002
     "KAZAN",    // 0x10003
@@ -8985,9 +8997,10 @@ static char const *const VkVendorIdStrings[9] = {
     "MOBILEYE", // 0x10007
     "KHRONOS",  // 0x10000
     "APE",      // 0x10008
+    "APEX",     // 0x10009
 };
 
-static int32_t const VkVendorIdValues[9] = {
+static int32_t const VkVendorIdValues[10] = {
     0x10001, // VIV
     0x10002, // VSI
     0x10003, // KAZAN
@@ -8997,9 +9010,10 @@ static int32_t const VkVendorIdValues[9] = {
     0x10007, // MOBILEYE
     0x10000, // KHRONOS
     0x10008, // APE
+    0x10009, // APEX
 };
 
-static char const *const VkDriverIdStrings[45] = {
+static char const *const VkDriverIdStrings[48] = {
     "AMD_PROPRIETARY_KHR",           // 1
     "AMD_OPEN_SOURCE_KHR",           // 2
     "MESA_RADV_KHR",                 // 3
@@ -9045,9 +9059,12 @@ static char const *const VkDriverIdStrings[45] = {
     "MESA_GFXSTREAM",                // 29
     "APE_SOFT",                      // 30
     "RESERVED_31",                   // 31
+    "APEX",                          // 32
+    "NIKKI",                         // 33
+    "MOMOTEN",                       // 34
 };
 
-static int32_t const VkDriverIdValues[45] = {
+static int32_t const VkDriverIdValues[48] = {
     1,  // AMD_PROPRIETARY_KHR
     2,  // AMD_OPEN_SOURCE_KHR
     3,  // MESA_RADV_KHR
@@ -9093,6 +9110,9 @@ static int32_t const VkDriverIdValues[45] = {
     29, // MESA_GFXSTREAM
     30, // APE_SOFT
     31, // RESERVED_31
+    32, // APEX
+    33, // NIKKI
+    34, // MOMOTEN
 };
 
 static char const *const VkShadingRatePaletteEntryNVStrings[12] = {
@@ -9903,8 +9923,8 @@ typedef struct ValueSet {
   EnumType type;
 } ValueSet;
 
-static const uint32_t cValueSetCount = 442;
-static ValueSet const cValueSets[442] = {
+static const uint32_t cValueSetCount = 443;
+static ValueSet const cValueSets[443] = {
     {"VkFramebufferCreateFlags", VkFramebufferCreateFlagsStrings, VkFramebufferCreateFlagsValues, 2,
      ENUM_TYPE_FLAG32},
     {"VkQueryPoolCreateFlags", VkQueryPoolCreateFlagsStrings, VkQueryPoolCreateFlagsValues, 1,
@@ -10097,7 +10117,7 @@ static ValueSet const cValueSets[442] = {
      VkGpaSqShaderStageFlagsAMDValues, 7, ENUM_TYPE_FLAG32},
     {"VkGpaPerfBlockPropertiesFlagsAMD", NULL, NULL, 0, ENUM_TYPE_FLAG32},
     {"VkPhysicalDeviceGpaPropertiesFlagsAMD", NULL, NULL, 0, ENUM_TYPE_FLAG32},
-    {"VkAddressCommandFlagsKHR", VkAddressCommandFlagsKHRStrings, VkAddressCommandFlagsKHRValues, 6,
+    {"VkAddressCommandFlagsKHR", VkAddressCommandFlagsKHRStrings, VkAddressCommandFlagsKHRValues, 7,
      ENUM_TYPE_FLAG32},
     {"VkCompositeAlphaFlagsKHR", VkCompositeAlphaFlagsKHRStrings, VkCompositeAlphaFlagsKHRValues, 4,
      ENUM_TYPE_FLAG32},
@@ -10593,8 +10613,10 @@ static ValueSet const cValueSets[442] = {
     {"VkLatencyMarkerNV", VkLatencyMarkerNVStrings, VkLatencyMarkerNVValues, 12, ENUM_TYPE_ENUM},
     {"VkOutOfBandQueueTypeNV", VkOutOfBandQueueTypeNVStrings, VkOutOfBandQueueTypeNVValues, 2,
      ENUM_TYPE_ENUM},
-    {"VkVendorId", VkVendorIdStrings, VkVendorIdValues, 9, ENUM_TYPE_ENUM},
-    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 45, ENUM_TYPE_ENUM},
+    {"VkHdrSmpteSt209450PowerPreferenceGOOGLE", VkHdrSmpteSt209450PowerPreferenceGOOGLEStrings,
+     VkHdrSmpteSt209450PowerPreferenceGOOGLEValues, 2, ENUM_TYPE_ENUM},
+    {"VkVendorId", VkVendorIdStrings, VkVendorIdValues, 10, ENUM_TYPE_ENUM},
+    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 48, ENUM_TYPE_ENUM},
     {"VkShadingRatePaletteEntryNV", VkShadingRatePaletteEntryNVStrings,
      VkShadingRatePaletteEntryNVValues, 12, ENUM_TYPE_ENUM},
     {"VkCoarseSampleOrderTypeNV", VkCoarseSampleOrderTypeNVStrings, VkCoarseSampleOrderTypeNVValues,
