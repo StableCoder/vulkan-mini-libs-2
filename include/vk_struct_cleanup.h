@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 366
+#if VK_HEADER_VERSION > 367
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v367)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v367)"
 #endif
 #endif
 
@@ -4946,6 +4946,16 @@ void cleanup_VkPhysicalDeviceMaintenance10PropertiesKHR(
 #if VK_HEADER_VERSION >= 350 && VK_KHR_maintenance11
 void cleanup_VkPhysicalDeviceMaintenance11FeaturesKHR(
     VkPhysicalDeviceMaintenance11FeaturesKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+void cleanup_VkPhysicalDeviceMaintenance12FeaturesKHR(
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+void cleanup_VkPhysicalDeviceMaintenance12PropertiesKHR(
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *pData);
 #endif
 
 #if VK_VERSION_1_1
@@ -16243,6 +16253,22 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR) {
     cleanup_VkPhysicalDeviceMaintenance11FeaturesKHR(
         (VkPhysicalDeviceMaintenance11FeaturesKHR const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR) {
+    cleanup_VkPhysicalDeviceMaintenance12FeaturesKHR(
+        (VkPhysicalDeviceMaintenance12FeaturesKHR const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR) {
+    cleanup_VkPhysicalDeviceMaintenance12PropertiesKHR(
+        (VkPhysicalDeviceMaintenance12PropertiesKHR const *)pData);
     return;
   }
 #endif
@@ -34371,6 +34397,26 @@ void cleanup_VkPhysicalDeviceMaintenance10PropertiesKHR(
 #if VK_HEADER_VERSION >= 350 && VK_KHR_maintenance11
 void cleanup_VkPhysicalDeviceMaintenance11FeaturesKHR(
     VkPhysicalDeviceMaintenance11FeaturesKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+void cleanup_VkPhysicalDeviceMaintenance12FeaturesKHR(
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+void cleanup_VkPhysicalDeviceMaintenance12PropertiesKHR(
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);

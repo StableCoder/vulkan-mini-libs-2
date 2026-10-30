@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 366
+#if VK_HEADER_VERSION > 367
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v367)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v367)"
 #endif
 #endif
 
@@ -677,7 +677,7 @@ static uint32_t const VkBufferUsageFlagsValues[51] = {
     0x10000000, // DESCRIPTOR_HEAP_BIT_EXT
 };
 
-static char const *const VkBufferCreateFlagsStrings[13] = {
+static char const *const VkBufferCreateFlagsStrings[14] = {
     "DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_EXT",    // 0x00000010
     "DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR",    // 0x00000010
     "SPARSE_BINDING",                           // 0x00000001
@@ -691,9 +691,10 @@ static char const *const VkBufferCreateFlagsStrings[13] = {
     "RESERVED_6_BIT_KHR",                       // 0x00000040
     "VIDEO_PROFILE_INDEPENDENT_BIT_KHR",        // 0x00000040
     "RESERVED_7_BIT_IMG",                       // 0x00000080
+    "RESERVED_8_BIT_LYNX",                      // 0x00000100
 };
 
-static uint32_t const VkBufferCreateFlagsValues[13] = {
+static uint32_t const VkBufferCreateFlagsValues[14] = {
     0x00000010, // DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_EXT
     0x00000010, // DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR
     0x00000001, // SPARSE_BINDING
@@ -707,6 +708,7 @@ static uint32_t const VkBufferCreateFlagsValues[13] = {
     0x00000040, // RESERVED_6_BIT_KHR
     0x00000040, // VIDEO_PROFILE_INDEPENDENT_BIT_KHR
     0x00000080, // RESERVED_7_BIT_IMG
+    0x00000100, // RESERVED_8_BIT_LYNX
 };
 
 static char const *const VkShaderStageFlagsStrings[46] = {
@@ -9013,7 +9015,7 @@ static int32_t const VkVendorIdValues[10] = {
     0x10009, // APEX
 };
 
-static char const *const VkDriverIdStrings[48] = {
+static char const *const VkDriverIdStrings[49] = {
     "AMD_PROPRIETARY_KHR",           // 1
     "AMD_OPEN_SOURCE_KHR",           // 2
     "MESA_RADV_KHR",                 // 3
@@ -9062,9 +9064,10 @@ static char const *const VkDriverIdStrings[48] = {
     "APEX",                          // 32
     "NIKKI",                         // 33
     "MOMOTEN",                       // 34
+    "AURORA_BOREALIS",               // 35
 };
 
-static int32_t const VkDriverIdValues[48] = {
+static int32_t const VkDriverIdValues[49] = {
     1,  // AMD_PROPRIETARY_KHR
     2,  // AMD_OPEN_SOURCE_KHR
     3,  // MESA_RADV_KHR
@@ -9113,6 +9116,7 @@ static int32_t const VkDriverIdValues[48] = {
     32, // APEX
     33, // NIKKI
     34, // MOMOTEN
+    35, // AURORA_BOREALIS
 };
 
 static char const *const VkShadingRatePaletteEntryNVStrings[12] = {
@@ -9965,7 +9969,7 @@ static ValueSet const cValueSets[443] = {
     {"VkAccessFlags", VkAccessFlagsStrings, VkAccessFlagsValues, 47, ENUM_TYPE_FLAG32},
     {"VkBufferUsageFlags", VkBufferUsageFlagsStrings, VkBufferUsageFlagsValues, 51,
      ENUM_TYPE_FLAG32},
-    {"VkBufferCreateFlags", VkBufferCreateFlagsStrings, VkBufferCreateFlagsValues, 13,
+    {"VkBufferCreateFlags", VkBufferCreateFlagsStrings, VkBufferCreateFlagsValues, 14,
      ENUM_TYPE_FLAG32},
     {"VkShaderStageFlags", VkShaderStageFlagsStrings, VkShaderStageFlagsValues, 46,
      ENUM_TYPE_FLAG32},
@@ -10616,7 +10620,7 @@ static ValueSet const cValueSets[443] = {
     {"VkHdrSmpteSt209450PowerPreferenceGOOGLE", VkHdrSmpteSt209450PowerPreferenceGOOGLEStrings,
      VkHdrSmpteSt209450PowerPreferenceGOOGLEValues, 2, ENUM_TYPE_ENUM},
     {"VkVendorId", VkVendorIdStrings, VkVendorIdValues, 10, ENUM_TYPE_ENUM},
-    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 48, ENUM_TYPE_ENUM},
+    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 49, ENUM_TYPE_ENUM},
     {"VkShadingRatePaletteEntryNV", VkShadingRatePaletteEntryNVStrings,
      VkShadingRatePaletteEntryNVValues, 12, ENUM_TYPE_ENUM},
     {"VkCoarseSampleOrderTypeNV", VkCoarseSampleOrderTypeNVStrings, VkCoarseSampleOrderTypeNVValues,

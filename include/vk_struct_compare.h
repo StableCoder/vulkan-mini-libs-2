@@ -44,12 +44,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 366
+#if VK_HEADER_VERSION > 367
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v366)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v367)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v366)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v367)"
 #endif
 #endif
 
@@ -5888,6 +5888,18 @@ bool compare_VkPhysicalDeviceMaintenance10PropertiesKHR(
 bool compare_VkPhysicalDeviceMaintenance11FeaturesKHR(
     VkPhysicalDeviceMaintenance11FeaturesKHR const *s1,
     VkPhysicalDeviceMaintenance11FeaturesKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+bool compare_VkPhysicalDeviceMaintenance12FeaturesKHR(
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *s1,
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+bool compare_VkPhysicalDeviceMaintenance12PropertiesKHR(
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *s1,
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *s2);
 #endif
 
 #if VK_VERSION_1_1
@@ -28013,6 +28025,30 @@ bool compare_VkPhysicalDeviceMaintenance11FeaturesKHR(
     VkPhysicalDeviceMaintenance11FeaturesKHR const *s2) {
   // local, simple types
   if ((s1->maintenance11 != s2->maintenance11))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+bool compare_VkPhysicalDeviceMaintenance12FeaturesKHR(
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *s1,
+    VkPhysicalDeviceMaintenance12FeaturesKHR const *s2) {
+  // local, simple types
+  if ((s1->maintenance12 != s2->maintenance12))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 367 && VK_KHR_maintenance12
+bool compare_VkPhysicalDeviceMaintenance12PropertiesKHR(
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *s1,
+    VkPhysicalDeviceMaintenance12PropertiesKHR const *s2) {
+  // local, simple types
+  if ((s1->maxInputAttachmentIndex != s2->maxInputAttachmentIndex))
     return false;
 
   return true;
