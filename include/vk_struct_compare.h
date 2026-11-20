@@ -44,12 +44,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 367
+#if VK_HEADER_VERSION > 368
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v367)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v368)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v367)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v368)"
 #endif
 #endif
 
@@ -7835,6 +7835,12 @@ bool compare_VkPhysicalDeviceVariablePointersFeatures(
 bool compare_VkPhysicalDeviceVariablePointersFeaturesKHR(
     VkPhysicalDeviceVariablePointersFeaturesKHR const *s1,
     VkPhysicalDeviceVariablePointersFeaturesKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 368 && VK_EXT_vertex_address_binding_unrestricted
+bool compare_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *s1,
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *s2);
 #endif
 
 #if VK_HEADER_VERSION >= 303 && VK_VERSION_1_4
@@ -32601,6 +32607,18 @@ bool compare_VkPhysicalDeviceVariablePointersFeaturesKHR(
   // local, simple types
   if ((s1->variablePointersStorageBuffer != s2->variablePointersStorageBuffer) ||
       (s1->variablePointers != s2->variablePointers))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 368 && VK_EXT_vertex_address_binding_unrestricted
+bool compare_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *s1,
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *s2) {
+  // local, simple types
+  if ((s1->vertexAddressBindingUnrestricted != s2->vertexAddressBindingUnrestricted))
     return false;
 
   return true;

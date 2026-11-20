@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 367
+#if VK_HEADER_VERSION > 368
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v367)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v368)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v367)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v368)"
 #endif
 #endif
 
@@ -6577,6 +6577,11 @@ void cleanup_VkPhysicalDeviceVariablePointersFeatures(
 #if VK_HEADER_VERSION >= 106 && VK_KHR_variable_pointers
 void cleanup_VkPhysicalDeviceVariablePointersFeaturesKHR(
     VkPhysicalDeviceVariablePointersFeaturesKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 368 && VK_EXT_vertex_address_binding_unrestricted
+void cleanup_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *pData);
 #endif
 
 #if VK_HEADER_VERSION >= 303 && VK_VERSION_1_4
@@ -18442,6 +18447,15 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES) {
     cleanup_VkPhysicalDeviceVariablePointersFeatures(
         (VkPhysicalDeviceVariablePointersFeatures const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 368 && VK_EXT_vertex_address_binding_unrestricted
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT) {
+    cleanup_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(
+        (VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *)pData);
     return;
   }
 #endif
@@ -37658,6 +37672,16 @@ void cleanup_VkPhysicalDeviceVariablePointersFeatures(
 #if VK_HEADER_VERSION >= 106 && VK_KHR_variable_pointers
 void cleanup_VkPhysicalDeviceVariablePointersFeaturesKHR(
     VkPhysicalDeviceVariablePointersFeaturesKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 368 && VK_EXT_vertex_address_binding_unrestricted
+void cleanup_VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT(
+    VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
