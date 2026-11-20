@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 368
+#if VK_HEADER_VERSION > 369
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v368)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v369)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v368)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v369)"
 #endif
 #endif
 
@@ -178,13 +178,13 @@ STecVkSerializationResult vk_parse64(char const *pVkType,
 #include <string.h>
 
 #define cVendorCount sizeof(cVendorList) / sizeof(char const *)
-char const *cVendorList[45] = {
+char const *cVendorList[46] = {
     "IMG",        "AMD",   "AMDX",   "ARM",   "FSL",     "BRCM",       "NXP",     "NV",
     "NVX",        "VIV",   "VSI",    "KDAB",  "ANDROID", "CHROMIUM",   "FUCHSIA", "GGP",
     "GOOGLE",     "QCOM",  "LUNARG", "NZXT",  "SAMSUNG", "SEC",        "TIZEN",   "RENDERDOC",
     "NN",         "MVK",   "KHR",    "KHX",   "EXT",     "MESA",       "INTEL",   "HUAWEI",
     "OHOS",       "VALVE", "QNX",    "JUICE", "FB",      "RASTERGRID", "MSFT",    "SHADY",
-    "FREDEMMOTT", "MTK",   "OPENXR", "MWS",   "APEX",
+    "FREDEMMOTT", "MTK",   "OPENXR", "MWS",   "APEX",    "RFIVE",
 };
 
 static char const *const VkFramebufferCreateFlagsStrings[2] = {
@@ -2461,7 +2461,7 @@ static uint64_t const VkPipelineStageFlags2Values[94] = {
     0x4000000000000, // RESERVED_50_BIT_KHR
 };
 
-static char const *const VkFormatFeatureFlags2Strings[117] = {
+static char const *const VkFormatFeatureFlags2Strings[118] = {
     "SAMPLED_IMAGE_BIT_KHR",                                                           // 0x00000001
     "STORAGE_IMAGE_BIT_KHR",                                                           // 0x00000002
     "STORAGE_IMAGE_ATOMIC_BIT_KHR",                                                    // 0x00000004
@@ -2579,9 +2579,10 @@ static char const *const VkFormatFeatureFlags2Strings[117] = {
     "DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM",                                    // 0x400000000000000
     "BLOCK_MATCHING_SXD_BIT_QCOM",                                             // 0x100000000000
     "SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG",                                  // 0x200000000000
+    "RESERVED_62_BIT_QCOM",                                                    // 0x4000000000000000
 };
 
-static uint64_t const VkFormatFeatureFlags2Values[117] = {
+static uint64_t const VkFormatFeatureFlags2Values[118] = {
     0x00000001,  // SAMPLED_IMAGE_BIT_KHR
     0x00000002,  // STORAGE_IMAGE_BIT_KHR
     0x00000004,  // STORAGE_IMAGE_ATOMIC_BIT_KHR
@@ -2699,6 +2700,7 @@ static uint64_t const VkFormatFeatureFlags2Values[117] = {
     0x400000000000000,  // DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM
     0x100000000000,     // BLOCK_MATCHING_SXD_BIT_QCOM
     0x200000000000,     // SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG
+    0x4000000000000000, // RESERVED_62_BIT_QCOM
 };
 
 static char const *const VkRenderingFlagsStrings[23] = {
@@ -2821,78 +2823,79 @@ static uint32_t const VkIndirectCommandsInputModeFlagsEXTValues[2] = {
     0x00000002, // DXGI_INDEX_BUFFER
 };
 
-static char const *const VkPipelineCreateFlags2Strings[68] = {
-    "RAY_TRACING_OPACITY_MICROMAP_BIT_EXT",                      // 0x01000000
-    "DISABLE_OPTIMIZATION_BIT_KHR",                              // 0x00000001
-    "ALLOW_DERIVATIVES_BIT_KHR",                                 // 0x00000002
-    "DERIVATIVE_BIT_KHR",                                        // 0x00000004
-    "VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR",                      // 0x00000008
-    "DISPATCH_BASE_BIT_KHR",                                     // 0x00000010
-    "FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR",                 // 0x00000100
-    "EARLY_RETURN_ON_FAILURE_BIT_KHR",                           // 0x00000200
-    "NO_PROTECTED_ACCESS_BIT_EXT",                               // 0x08000000
-    "PROTECTED_ACCESS_ONLY_BIT_EXT",                             // 0x40000000
-    "RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR",              // 0x00001000
-    "DISABLE_OPTIMIZATION",                                      // 0x00000001
-    "ALLOW_DERIVATIVES",                                         // 0x00000002
-    "DERIVATIVE",                                                // 0x00000004
-    "VIEW_INDEX_FROM_DEVICE_INDEX",                              // 0x00000008
-    "DISPATCH_BASE",                                             // 0x00000010
-    "FAIL_ON_PIPELINE_COMPILE_REQUIRED",                         // 0x00000100
-    "EARLY_RETURN_ON_FAILURE",                                   // 0x00000200
-    "NO_PROTECTED_ACCESS",                                       // 0x08000000
-    "PROTECTED_ACCESS_ONLY",                                     // 0x40000000
-    "EXECUTION_GRAPH_BIT_AMDX",                                  // 0x100000000
-    "ENABLE_LEGACY_DITHERING_BIT_EXT",                           // 0x400000000
-    "DEFER_COMPILE_BIT_NV",                                      // 0x00000020
-    "CAPTURE_STATISTICS_BIT_KHR",                                // 0x00000040
-    "CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR",                  // 0x00000080
-    "LINK_TIME_OPTIMIZATION_BIT_EXT",                            // 0x00000400
-    "RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT",                // 0x00800000
-    "LIBRARY_BIT_KHR",                                           // 0x00000800
-    "RAY_TRACING_SKIP_TRIANGLES_BIT_KHR",                        // 0x00001000
-    "RAY_TRACING_SKIP_AABBS_BIT_KHR",                            // 0x00002000
-    "RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR",               // 0x00004000
-    "RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR",           // 0x00008000
-    "RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR",                  // 0x00010000
-    "RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR",          // 0x00020000
-    "RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR",    // 0x00080000
-    "INDIRECT_BINDABLE_BIT_NV",                                  // 0x00040000
-    "RAY_TRACING_ALLOW_MOTION_BIT_NV",                           // 0x00100000
-    "RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR",        // 0x00200000
-    "RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT",         // 0x00400000
-    "COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT",                    // 0x02000000
-    "DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT",            // 0x04000000
-    "RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV",                  // 0x10000000
-    "DESCRIPTOR_BUFFER_BIT_EXT",                                 // 0x20000000
-    "CAPTURE_DATA_BIT_KHR",                                      // 0x80000000
-    "INDIRECT_BINDABLE_BIT_EXT",                                 // 0x4000000000
-    "RESERVED_35_BIT_KHR",                                       // 0x800000000
-    "VK_PIPELINE_CREATE_RESERVED_36_BIT_KHR",                    // 0x1000000000
-    "VK_PIPELINE_CREATE_RESERVED_39_BIT_KHR",                    // 0x8000000000
-    "RESERVED_33_BIT_KHR",                                       // 0x200000000
-    "RESERVED_37_BIT_ARM",                                       // 0x2000000000
-    "DISALLOW_OPACITY_MICROMAP_BIT_ARM",                         // 0x2000000000
-    "RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV", // 0x200000000
-    "RESERVED_40_BIT_VALVE",                                     // 0x10000000000
-    "RESERVED_42_BIT_KHR",                                       // 0x40000000000
-    "RESERVED_41_BIT_KHR",                                       // 0x20000000000
-    "RESERVED_43_BIT_EXT",                                       // 0x80000000000
-    "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE",                      // 0x10000000000
-    "VK_PIPELINE_CREATE_RESERVED_44_BIT_KHR",                    // 0x100000000000
-    "RESERVED_45_BIT_EXT",                                       // 0x200000000000
-    "RESERVED_46_BIT_IMG",                                       // 0x400000000000
-    "RESERVED_47_BIT_AMD",                                       // 0x800000000000
-    "64_BIT_INDEXING_BIT_EXT",                                   // 0x80000000000
-    "RESERVED_48_BIT_HUAWEI",                                    // 0x1000000000000
-    "DESCRIPTOR_HEAP_BIT_EXT",                                   // 0x1000000000
-    "RESERVED_39_BIT_ARM",                                       // 0x8000000000
-    "INSTRUMENT_SHADERS_BIT_ARM",                                // 0x8000000000
-    "RAY_TRACING_OPACITY_MICROMAP_BIT_KHR",                      // 0x01000000
-    "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR",     // 0x20000000000
+static char const *const VkPipelineCreateFlags2Strings[69] = {
+    "RAY_TRACING_OPACITY_MICROMAP_BIT_EXT",                           // 0x01000000
+    "DISABLE_OPTIMIZATION_BIT_KHR",                                   // 0x00000001
+    "ALLOW_DERIVATIVES_BIT_KHR",                                      // 0x00000002
+    "DERIVATIVE_BIT_KHR",                                             // 0x00000004
+    "VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR",                           // 0x00000008
+    "DISPATCH_BASE_BIT_KHR",                                          // 0x00000010
+    "FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR",                      // 0x00000100
+    "EARLY_RETURN_ON_FAILURE_BIT_KHR",                                // 0x00000200
+    "NO_PROTECTED_ACCESS_BIT_EXT",                                    // 0x08000000
+    "PROTECTED_ACCESS_ONLY_BIT_EXT",                                  // 0x40000000
+    "RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR",                   // 0x00001000
+    "DISABLE_OPTIMIZATION",                                           // 0x00000001
+    "ALLOW_DERIVATIVES",                                              // 0x00000002
+    "DERIVATIVE",                                                     // 0x00000004
+    "VIEW_INDEX_FROM_DEVICE_INDEX",                                   // 0x00000008
+    "DISPATCH_BASE",                                                  // 0x00000010
+    "FAIL_ON_PIPELINE_COMPILE_REQUIRED",                              // 0x00000100
+    "EARLY_RETURN_ON_FAILURE",                                        // 0x00000200
+    "NO_PROTECTED_ACCESS",                                            // 0x08000000
+    "PROTECTED_ACCESS_ONLY",                                          // 0x40000000
+    "EXECUTION_GRAPH_BIT_AMDX",                                       // 0x100000000
+    "ENABLE_LEGACY_DITHERING_BIT_EXT",                                // 0x400000000
+    "DEFER_COMPILE_BIT_NV",                                           // 0x00000020
+    "CAPTURE_STATISTICS_BIT_KHR",                                     // 0x00000040
+    "CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR",                       // 0x00000080
+    "LINK_TIME_OPTIMIZATION_BIT_EXT",                                 // 0x00000400
+    "RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT",                     // 0x00800000
+    "LIBRARY_BIT_KHR",                                                // 0x00000800
+    "RAY_TRACING_SKIP_TRIANGLES_BIT_KHR",                             // 0x00001000
+    "RAY_TRACING_SKIP_AABBS_BIT_KHR",                                 // 0x00002000
+    "RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR",                    // 0x00004000
+    "RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR",                // 0x00008000
+    "RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR",                       // 0x00010000
+    "RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR",               // 0x00020000
+    "RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR",         // 0x00080000
+    "INDIRECT_BINDABLE_BIT_NV",                                       // 0x00040000
+    "RAY_TRACING_ALLOW_MOTION_BIT_NV",                                // 0x00100000
+    "RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR",             // 0x00200000
+    "RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT",              // 0x00400000
+    "COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT",                         // 0x02000000
+    "DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT",                 // 0x04000000
+    "RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV",                       // 0x10000000
+    "DESCRIPTOR_BUFFER_BIT_EXT",                                      // 0x20000000
+    "CAPTURE_DATA_BIT_KHR",                                           // 0x80000000
+    "INDIRECT_BINDABLE_BIT_EXT",                                      // 0x4000000000
+    "RESERVED_35_BIT_KHR",                                            // 0x800000000
+    "VK_PIPELINE_CREATE_RESERVED_36_BIT_KHR",                         // 0x1000000000
+    "VK_PIPELINE_CREATE_RESERVED_39_BIT_KHR",                         // 0x8000000000
+    "RESERVED_33_BIT_KHR",                                            // 0x200000000
+    "RESERVED_37_BIT_ARM",                                            // 0x2000000000
+    "DISALLOW_OPACITY_MICROMAP_BIT_ARM",                              // 0x2000000000
+    "RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV",      // 0x200000000
+    "RESERVED_40_BIT_VALVE",                                          // 0x10000000000
+    "RESERVED_42_BIT_KHR",                                            // 0x40000000000
+    "RESERVED_41_BIT_KHR",                                            // 0x20000000000
+    "RESERVED_43_BIT_EXT",                                            // 0x80000000000
+    "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE",                           // 0x10000000000
+    "VK_PIPELINE_CREATE_RESERVED_44_BIT_KHR",                         // 0x100000000000
+    "RESERVED_45_BIT_EXT",                                            // 0x200000000000
+    "RESERVED_46_BIT_IMG",                                            // 0x400000000000
+    "RESERVED_47_BIT_AMD",                                            // 0x800000000000
+    "64_BIT_INDEXING_BIT_EXT",                                        // 0x80000000000
+    "RESERVED_48_BIT_HUAWEI",                                         // 0x1000000000000
+    "DESCRIPTOR_HEAP_BIT_EXT",                                        // 0x1000000000
+    "RESERVED_39_BIT_ARM",                                            // 0x8000000000
+    "INSTRUMENT_SHADERS_BIT_ARM",                                     // 0x8000000000
+    "RAY_TRACING_OPACITY_MICROMAP_BIT_KHR",                           // 0x01000000
+    "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR",          // 0x20000000000
+    "RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX", // 0x800000000000
 };
 
-static uint64_t const VkPipelineCreateFlags2Values[68] = {
+static uint64_t const VkPipelineCreateFlags2Values[69] = {
     0x01000000,      // RAY_TRACING_OPACITY_MICROMAP_BIT_EXT
     0x00000001,      // DISABLE_OPTIMIZATION_BIT_KHR
     0x00000002,      // ALLOW_DERIVATIVES_BIT_KHR
@@ -2961,6 +2964,7 @@ static uint64_t const VkPipelineCreateFlags2Values[68] = {
     0x8000000000,    // INSTRUMENT_SHADERS_BIT_ARM
     0x01000000,      // RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
     0x20000000000,   // OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR
+    0x800000000000,  // RAY_TRACING_ALLOW_MULTI_LEVEL_ACCELERATION_STRUCTURES_BIT_AMDX
 };
 
 static char const *const VkBufferUsageFlags2Strings[55] = {
@@ -4407,23 +4411,25 @@ static uint32_t const VkDataGraphOpticalFlowExecuteFlagsARMValues[5] = {
     0x00000010, // REFERENCE_IS_PREVIOUS_INPUT
 };
 
-static char const *const VkVideoCodecOperationFlagsKHRStrings[13] = {
-    "ENCODE_H264_BIT_EXT", // 0x00010000
-    "DECODE_H264_BIT_EXT", // 0x00000001
-    "DECODE_H265_BIT_EXT", // 0x00000002
-    "INVALID",             // 0
-    "ENCODE_H265_BIT_EXT", // 0x00020000
-    "NONE",                // 0
-    "DECODE_H264",         // 0x00000001
-    "DECODE_H265",         // 0x00000002
-    "ENCODE_H264",         // 0x00010000
-    "ENCODE_H265",         // 0x00020000
-    "DECODE_AV1",          // 0x00000004
-    "ENCODE_AV1",          // 0x00040000
-    "DECODE_VP9",          // 0x00000008
+static char const *const VkVideoCodecOperationFlagsKHRStrings[15] = {
+    "ENCODE_H264_BIT_EXT",       // 0x00010000
+    "DECODE_H264_BIT_EXT",       // 0x00000001
+    "DECODE_H265_BIT_EXT",       // 0x00000002
+    "INVALID",                   // 0
+    "ENCODE_H265_BIT_EXT",       // 0x00020000
+    "NONE",                      // 0
+    "DECODE_H264",               // 0x00000001
+    "DECODE_H265",               // 0x00000002
+    "ENCODE_H264",               // 0x00010000
+    "ENCODE_H265",               // 0x00020000
+    "DECODE_AV1",                // 0x00000004
+    "ENCODE_AV1",                // 0x00040000
+    "DECODE_VP9",                // 0x00000008
+    "VK_VIDEO_CODEC_RESERVED_4", // 0x00000010
+    "VK_VIDEO_CODEC_RESERVED_5", // 0x00000020
 };
 
-static uint32_t const VkVideoCodecOperationFlagsKHRValues[13] = {
+static uint32_t const VkVideoCodecOperationFlagsKHRValues[15] = {
     0x00010000, // ENCODE_H264_BIT_EXT
     0x00000001, // DECODE_H264_BIT_EXT
     0x00000002, // DECODE_H265_BIT_EXT
@@ -4437,6 +4443,8 @@ static uint32_t const VkVideoCodecOperationFlagsKHRValues[13] = {
     0x00000004, // DECODE_AV1
     0x00040000, // ENCODE_AV1
     0x00000008, // DECODE_VP9
+    0x00000010, // VK_VIDEO_CODEC_RESERVED_4
+    0x00000020, // VK_VIDEO_CODEC_RESERVED_5
 };
 
 static char const *const VkVideoCapabilityFlagsKHRStrings[2] = {
@@ -7209,22 +7217,24 @@ static int32_t const VkCopyAccelerationStructureModeKHRValues[6] = {
     3, // DESERIALIZE
 };
 
-static char const *const VkAccelerationStructureTypeKHRStrings[6] = {
+static char const *const VkAccelerationStructureTypeKHRStrings[7] = {
     "TOP_LEVEL_NV",     // 0
     "BOTTOM_LEVEL_NV",  // 1
     "TOP_LEVEL",        // 0
     "BOTTOM_LEVEL",     // 1
     "GENERIC",          // 2
     "OPACITY_MICROMAP", // 1000623000
+    "MID_LEVEL_AMDX",   // 1000648000
 };
 
-static int32_t const VkAccelerationStructureTypeKHRValues[6] = {
+static int32_t const VkAccelerationStructureTypeKHRValues[7] = {
     0,          // TOP_LEVEL_NV
     1,          // BOTTOM_LEVEL_NV
     0,          // TOP_LEVEL
     1,          // BOTTOM_LEVEL
     2,          // GENERIC
     1000623000, // OPACITY_MICROMAP
+    1000648000, // MID_LEVEL_AMDX
 };
 
 static char const *const VkGeometryTypeKHRStrings[9] = {
@@ -10072,7 +10082,7 @@ static ValueSet const cValueSets[443] = {
      ENUM_TYPE_FLAG64},
     {"VkAccelerationStructureMotionInfoFlagsNV", NULL, NULL, 0, ENUM_TYPE_FLAG32},
     {"VkAccelerationStructureMotionInstanceFlagsNV", NULL, NULL, 0, ENUM_TYPE_FLAG32},
-    {"VkFormatFeatureFlags2", VkFormatFeatureFlags2Strings, VkFormatFeatureFlags2Values, 117,
+    {"VkFormatFeatureFlags2", VkFormatFeatureFlags2Strings, VkFormatFeatureFlags2Values, 118,
      ENUM_TYPE_FLAG64},
     {"VkFormatFeatureFlags4KHR", NULL, NULL, 0, ENUM_TYPE_FLAG64},
     {"VkRenderingFlags", VkRenderingFlagsStrings, VkRenderingFlagsValues, 23, ENUM_TYPE_FLAG32},
@@ -10089,7 +10099,7 @@ static ValueSet const cValueSets[443] = {
     {"VkIndirectCommandsInputModeFlagsEXT", VkIndirectCommandsInputModeFlagsEXTStrings,
      VkIndirectCommandsInputModeFlagsEXTValues, 2, ENUM_TYPE_FLAG32},
     {"VkDirectDriverLoadingFlagsLUNARG", NULL, NULL, 0, ENUM_TYPE_FLAG32},
-    {"VkPipelineCreateFlags2", VkPipelineCreateFlags2Strings, VkPipelineCreateFlags2Values, 68,
+    {"VkPipelineCreateFlags2", VkPipelineCreateFlags2Strings, VkPipelineCreateFlags2Values, 69,
      ENUM_TYPE_FLAG64},
     {"VkBufferUsageFlags2", VkBufferUsageFlags2Strings, VkBufferUsageFlags2Values, 55,
      ENUM_TYPE_FLAG64},
@@ -10275,7 +10285,7 @@ static ValueSet const cValueSets[443] = {
     {"VkDataGraphOpticalFlowExecuteFlagsARM", VkDataGraphOpticalFlowExecuteFlagsARMStrings,
      VkDataGraphOpticalFlowExecuteFlagsARMValues, 5, ENUM_TYPE_FLAG32},
     {"VkVideoCodecOperationFlagsKHR", VkVideoCodecOperationFlagsKHRStrings,
-     VkVideoCodecOperationFlagsKHRValues, 13, ENUM_TYPE_FLAG32},
+     VkVideoCodecOperationFlagsKHRValues, 15, ENUM_TYPE_FLAG32},
     {"VkVideoCapabilityFlagsKHR", VkVideoCapabilityFlagsKHRStrings, VkVideoCapabilityFlagsKHRValues,
      2, ENUM_TYPE_FLAG32},
     {"VkVideoSessionCreateFlagsKHR", VkVideoSessionCreateFlagsKHRStrings,
@@ -10429,7 +10439,7 @@ static ValueSet const cValueSets[443] = {
     {"VkCopyAccelerationStructureModeKHR", VkCopyAccelerationStructureModeKHRStrings,
      VkCopyAccelerationStructureModeKHRValues, 6, ENUM_TYPE_ENUM},
     {"VkAccelerationStructureTypeKHR", VkAccelerationStructureTypeKHRStrings,
-     VkAccelerationStructureTypeKHRValues, 6, ENUM_TYPE_ENUM},
+     VkAccelerationStructureTypeKHRValues, 7, ENUM_TYPE_ENUM},
     {"VkGeometryTypeKHR", VkGeometryTypeKHRStrings, VkGeometryTypeKHRValues, 9, ENUM_TYPE_ENUM},
     {"VkRayTracingShaderGroupTypeKHR", VkRayTracingShaderGroupTypeKHRStrings,
      VkRayTracingShaderGroupTypeKHRValues, 6, ENUM_TYPE_ENUM},
