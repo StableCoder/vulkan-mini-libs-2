@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 370
+#if VK_HEADER_VERSION > 371
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v371)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v371)"
 #endif
 #endif
 
@@ -3306,6 +3306,54 @@ static uint32_t const VkVideoEncodeRgbChromaOffsetFlagsVALVEValues[2] = {
     0x00000002, // MIDPOINT
 };
 
+static char const *const VkVideoEncodeDownsampledPicturesCapabilityFlagsNVStrings[4] = {
+    "DOWNSAMPLED_INPUT",           // 0x00000001
+    "IMPLEMENTATION_DOWNSAMPLING", // 0x00000002
+    "ENCODE_INPUT_MARGIN_READ",    // 0x00000004
+    "DOWNSAMPLED_MARGIN_READ",     // 0x00000008
+};
+
+static uint32_t const VkVideoEncodeDownsampledPicturesCapabilityFlagsNVValues[4] = {
+    0x00000001, // DOWNSAMPLED_INPUT
+    0x00000002, // IMPLEMENTATION_DOWNSAMPLING
+    0x00000004, // ENCODE_INPUT_MARGIN_READ
+    0x00000008, // DOWNSAMPLED_MARGIN_READ
+};
+
+static char const *const VkVideoEncodeDownsampledReferenceSourceFlagsNVStrings[2] = {
+    "NONE",           // 0
+    "IMPLEMENTATION", // 0x00000004
+};
+
+static uint32_t const VkVideoEncodeDownsampledReferenceSourceFlagsNVValues[2] = {
+    0,          // NONE
+    0x00000004, // IMPLEMENTATION
+};
+
+static char const *const VkVideoEncodeDownsampleFactorFlagsNVStrings[4] = {
+    "2X2",   // 0x00000001
+    "4X4",   // 0x00000002
+    "8X8",   // 0x00000004
+    "16X16", // 0x00000008
+};
+
+static uint32_t const VkVideoEncodeDownsampleFactorFlagsNVValues[4] = {
+    0x00000001, // 2X2
+    0x00000002, // 4X4
+    0x00000004, // 8X8
+    0x00000008, // 16X16
+};
+
+static char const *const VkVideoEncodeDownsampledPictureComponentFlagsNVStrings[2] = {
+    "LUMA",   // 0x00000001
+    "CHROMA", // 0x00000002
+};
+
+static uint32_t const VkVideoEncodeDownsampledPictureComponentFlagsNVValues[2] = {
+    0x00000001, // LUMA
+    0x00000002, // CHROMA
+};
+
 static char const *const VkSpirvResourceTypeFlagsEXTStrings[11] = {
     "ALL",                       // 0x7FFFFFFF
     "SAMPLER",                   // 0x00000001
@@ -3332,6 +3380,16 @@ static uint32_t const VkSpirvResourceTypeFlagsEXTValues[11] = {
     0x00000080, // READ_WRITE_STORAGE_BUFFER
     0x00000100, // ACCELERATION_STRUCTURE
     0x00000200, // TENSOR_BIT_ARM
+};
+
+static char const *const VkVideoEncodeRateLimitedQuantizationMapFlagsNVStrings[2] = {
+    "LIMIT_NEGATIVE_DELTAS", // 0x00000001
+    "LIMIT_POSITIVE_DELTAS", // 0x00000002
+};
+
+static uint32_t const VkVideoEncodeRateLimitedQuantizationMapFlagsNVValues[2] = {
+    0x00000001, // LIMIT_NEGATIVE_DELTAS
+    0x00000002, // LIMIT_POSITIVE_DELTAS
 };
 
 static char const *const VkGpaSqShaderStageFlagsAMDStrings[7] = {
@@ -4462,21 +4520,22 @@ static uint32_t const VkVideoCapabilityFlagsKHRValues[2] = {
     0x00000002, // SEPARATE_REFERENCE_IMAGES
 };
 
-static char const *const VkVideoSessionCreateFlagsKHRStrings[11] = {
-    "PROTECTED_CONTENT",                    // 0x00000001
-    "DEFAULT",                              // 0
-    "ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS", // 0x00000002
-    "INLINE_QUERIES",                       // 0x00000004
-    "RESERVED_3",                           // 0x00000008
-    "RESERVED_4",                           // 0x00000010
-    "RESERVED_5",                           // 0x00000020
-    "RESERVED_6",                           // 0x00000040
-    "ALLOW_ENCODE_QUANTIZATION_DELTA_MAP",  // 0x00000008
-    "ALLOW_ENCODE_EMPHASIS_MAP",            // 0x00000010
-    "INLINE_SESSION_PARAMETERS",            // 0x00000020
+static char const *const VkVideoSessionCreateFlagsKHRStrings[12] = {
+    "PROTECTED_CONTENT",                        // 0x00000001
+    "DEFAULT",                                  // 0
+    "ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS",     // 0x00000002
+    "INLINE_QUERIES",                           // 0x00000004
+    "RESERVED_3",                               // 0x00000008
+    "RESERVED_4",                               // 0x00000010
+    "RESERVED_5",                               // 0x00000020
+    "RESERVED_6",                               // 0x00000040
+    "ALLOW_ENCODE_QUANTIZATION_DELTA_MAP",      // 0x00000008
+    "ALLOW_ENCODE_EMPHASIS_MAP",                // 0x00000010
+    "INLINE_SESSION_PARAMETERS",                // 0x00000020
+    "ALLOW_ENCODE_DOWNSAMPLED_PICTURES_BIT_NV", // 0x00000080
 };
 
-static uint32_t const VkVideoSessionCreateFlagsKHRValues[11] = {
+static uint32_t const VkVideoSessionCreateFlagsKHRValues[12] = {
     0x00000001, // PROTECTED_CONTENT
     0,          // DEFAULT
     0x00000002, // ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS
@@ -4488,6 +4547,7 @@ static uint32_t const VkVideoSessionCreateFlagsKHRValues[11] = {
     0x00000008, // ALLOW_ENCODE_QUANTIZATION_DELTA_MAP
     0x00000010, // ALLOW_ENCODE_EMPHASIS_MAP
     0x00000020, // INLINE_SESSION_PARAMETERS
+    0x00000080, // ALLOW_ENCODE_DOWNSAMPLED_PICTURES_BIT_NV
 };
 
 static char const *const VkVideoSessionParametersCreateFlagsKHRStrings[1] = {
@@ -8184,6 +8244,16 @@ static int32_t const VkPerfHintTypeQCOMValues[4] = {
     3, // FREQUENCY_SCALED
 };
 
+static char const *const VkVideoEncodeDownsamplingFilterClassNVStrings[2] = {
+    "LOW_PASS",      // 0
+    "POINT_SAMPLED", // 1
+};
+
+static int32_t const VkVideoEncodeDownsamplingFilterClassNVValues[2] = {
+    0, // LOW_PASS
+    1, // POINT_SAMPLED
+};
+
 static char const *const VkDescriptorMappingSourceEXTStrings[11] = {
     "HEAP_WITH_CONSTANT_OFFSET",      // 0
     "HEAP_WITH_PUSH_INDEX",           // 1
@@ -9042,7 +9112,7 @@ static int32_t const VkVendorIdValues[10] = {
     0x10009, // APEX
 };
 
-static char const *const VkDriverIdStrings[49] = {
+static char const *const VkDriverIdStrings[50] = {
     "AMD_PROPRIETARY_KHR",           // 1
     "AMD_OPEN_SOURCE_KHR",           // 2
     "MESA_RADV_KHR",                 // 3
@@ -9092,9 +9162,10 @@ static char const *const VkDriverIdStrings[49] = {
     "NIKKI",                         // 33
     "MOMOTEN",                       // 34
     "AURORA_BOREALIS",               // 35
+    "MESA_DORAJI",                   // 36
 };
 
-static int32_t const VkDriverIdValues[49] = {
+static int32_t const VkDriverIdValues[50] = {
     1,  // AMD_PROPRIETARY_KHR
     2,  // AMD_OPEN_SOURCE_KHR
     3,  // MESA_RADV_KHR
@@ -9144,6 +9215,7 @@ static int32_t const VkDriverIdValues[49] = {
     33, // NIKKI
     34, // MOMOTEN
     35, // AURORA_BOREALIS
+    36, // MESA_DORAJI
 };
 
 static char const *const VkShadingRatePaletteEntryNVStrings[12] = {
@@ -9954,8 +10026,8 @@ typedef struct ValueSet {
   EnumType type;
 } ValueSet;
 
-static const uint32_t cValueSetCount = 443;
-static ValueSet const cValueSets[443] = {
+static const uint32_t cValueSetCount = 449;
+static ValueSet const cValueSets[449] = {
     {"VkFramebufferCreateFlags", VkFramebufferCreateFlagsStrings, VkFramebufferCreateFlagsValues, 2,
      ENUM_TYPE_FLAG32},
     {"VkQueryPoolCreateFlags", VkQueryPoolCreateFlagsStrings, VkQueryPoolCreateFlagsValues, 1,
@@ -10142,8 +10214,22 @@ static ValueSet const cValueSets[443] = {
      VkVideoEncodeRgbRangeCompressionFlagsVALVEValues, 2, ENUM_TYPE_FLAG32},
     {"VkVideoEncodeRgbChromaOffsetFlagsVALVE", VkVideoEncodeRgbChromaOffsetFlagsVALVEStrings,
      VkVideoEncodeRgbChromaOffsetFlagsVALVEValues, 2, ENUM_TYPE_FLAG32},
+    {"VkVideoEncodeDownsampledPicturesCapabilityFlagsNV",
+     VkVideoEncodeDownsampledPicturesCapabilityFlagsNVStrings,
+     VkVideoEncodeDownsampledPicturesCapabilityFlagsNVValues, 4, ENUM_TYPE_FLAG32},
+    {"VkVideoEncodeDownsampledReferenceSourceFlagsNV",
+     VkVideoEncodeDownsampledReferenceSourceFlagsNVStrings,
+     VkVideoEncodeDownsampledReferenceSourceFlagsNVValues, 2, ENUM_TYPE_FLAG32},
+    {"VkVideoEncodeDownsampleFactorFlagsNV", VkVideoEncodeDownsampleFactorFlagsNVStrings,
+     VkVideoEncodeDownsampleFactorFlagsNVValues, 4, ENUM_TYPE_FLAG32},
+    {"VkVideoEncodeDownsampledPictureComponentFlagsNV",
+     VkVideoEncodeDownsampledPictureComponentFlagsNVStrings,
+     VkVideoEncodeDownsampledPictureComponentFlagsNVValues, 2, ENUM_TYPE_FLAG32},
     {"VkSpirvResourceTypeFlagsEXT", VkSpirvResourceTypeFlagsEXTStrings,
      VkSpirvResourceTypeFlagsEXTValues, 11, ENUM_TYPE_FLAG32},
+    {"VkVideoEncodeRateLimitedQuantizationMapFlagsNV",
+     VkVideoEncodeRateLimitedQuantizationMapFlagsNVStrings,
+     VkVideoEncodeRateLimitedQuantizationMapFlagsNVValues, 2, ENUM_TYPE_FLAG32},
     {"VkGpaSqShaderStageFlagsAMD", VkGpaSqShaderStageFlagsAMDStrings,
      VkGpaSqShaderStageFlagsAMDValues, 7, ENUM_TYPE_FLAG32},
     {"VkGpaPerfBlockPropertiesFlagsAMD", NULL, NULL, 0, ENUM_TYPE_FLAG32},
@@ -10306,7 +10392,7 @@ static ValueSet const cValueSets[443] = {
     {"VkVideoCapabilityFlagsKHR", VkVideoCapabilityFlagsKHRStrings, VkVideoCapabilityFlagsKHRValues,
      2, ENUM_TYPE_FLAG32},
     {"VkVideoSessionCreateFlagsKHR", VkVideoSessionCreateFlagsKHRStrings,
-     VkVideoSessionCreateFlagsKHRValues, 11, ENUM_TYPE_FLAG32},
+     VkVideoSessionCreateFlagsKHRValues, 12, ENUM_TYPE_FLAG32},
     {"VkVideoSessionParametersCreateFlagsKHR", VkVideoSessionParametersCreateFlagsKHRStrings,
      VkVideoSessionParametersCreateFlagsKHRValues, 1, ENUM_TYPE_FLAG32},
     {"VkVideoBeginCodingFlagsKHR", NULL, NULL, 0, ENUM_TYPE_FLAG32},
@@ -10577,6 +10663,8 @@ static ValueSet const cValueSets[443] = {
     {"VkDataGraphModelCacheTypeQCOM", VkDataGraphModelCacheTypeQCOMStrings,
      VkDataGraphModelCacheTypeQCOMValues, 1, ENUM_TYPE_ENUM},
     {"VkPerfHintTypeQCOM", VkPerfHintTypeQCOMStrings, VkPerfHintTypeQCOMValues, 4, ENUM_TYPE_ENUM},
+    {"VkVideoEncodeDownsamplingFilterClassNV", VkVideoEncodeDownsamplingFilterClassNVStrings,
+     VkVideoEncodeDownsamplingFilterClassNVValues, 2, ENUM_TYPE_ENUM},
     {"VkDescriptorMappingSourceEXT", VkDescriptorMappingSourceEXTStrings,
      VkDescriptorMappingSourceEXTValues, 11, ENUM_TYPE_ENUM},
     {"VkGpaPerfBlockAMD", VkGpaPerfBlockAMDStrings, VkGpaPerfBlockAMDValues, 59, ENUM_TYPE_ENUM},
@@ -10647,7 +10735,7 @@ static ValueSet const cValueSets[443] = {
     {"VkHdrSmpteSt209450PowerPreferenceGOOGLE", VkHdrSmpteSt209450PowerPreferenceGOOGLEStrings,
      VkHdrSmpteSt209450PowerPreferenceGOOGLEValues, 2, ENUM_TYPE_ENUM},
     {"VkVendorId", VkVendorIdStrings, VkVendorIdValues, 10, ENUM_TYPE_ENUM},
-    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 49, ENUM_TYPE_ENUM},
+    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 50, ENUM_TYPE_ENUM},
     {"VkShadingRatePaletteEntryNV", VkShadingRatePaletteEntryNVStrings,
      VkShadingRatePaletteEntryNVValues, 12, ENUM_TYPE_ENUM},
     {"VkCoarseSampleOrderTypeNV", VkCoarseSampleOrderTypeNVStrings, VkCoarseSampleOrderTypeNVValues,

@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 370
+#if VK_HEADER_VERSION > 371
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v371)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v371)"
 #endif
 #endif
 
@@ -343,6 +343,11 @@ void cleanup_VkAntiLagDataAMD(VkAntiLagDataAMD const *pData);
 
 #if VK_HEADER_VERSION >= 291 && VK_AMD_anti_lag
 void cleanup_VkAntiLagPresentationInfoAMD(VkAntiLagPresentationInfoAMD const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkApplicationDriverStateRestoreInfoNV(
+    VkApplicationDriverStateRestoreInfoNV const *pData);
 #endif
 
 void cleanup_VkApplicationInfo(VkApplicationInfo const *pData);
@@ -3680,6 +3685,16 @@ void cleanup_VkPhysicalDeviceAmigoProfilingFeaturesSEC(
 void cleanup_VkPhysicalDeviceAntiLagFeaturesAMD(VkPhysicalDeviceAntiLagFeaturesAMD const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *pData);
+#endif
+
 #if VK_HEADER_VERSION >= 250 && VK_EXT_attachment_feedback_loop_dynamic_state
 void cleanup_VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT(
     VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT const *pData);
@@ -6735,6 +6750,11 @@ void cleanup_VkPhysicalDeviceVideoEncodeAV1FeaturesKHR(
     VkPhysicalDeviceVideoEncodeAV1FeaturesKHR const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *pData);
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 void cleanup_VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(
     VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR const *pData);
@@ -6755,6 +6775,11 @@ void cleanup_VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR(
 #if VK_HEADER_VERSION >= 302 && VK_KHR_video_encode_quantization_map
 void cleanup_VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(
     VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *pData);
 #endif
 
 #if VK_HEADER_VERSION >= 327 && VK_VALVE_video_encode_rgb_conversion
@@ -9234,6 +9259,26 @@ void cleanup_VkVideoEncodeCapabilitiesKHR(VkVideoEncodeCapabilitiesKHR const *pD
 void cleanup_VkVideoEncodeCapabilitiesKHR(VkVideoEncodeCapabilitiesKHR const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesInfoNV(
+    VkVideoEncodeDownsampledPicturesInfoNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *pData);
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 void cleanup_VkVideoEncodeFeedback2CapabilitiesKHR(
     VkVideoEncodeFeedback2CapabilitiesKHR const *pData);
@@ -9920,6 +9965,11 @@ void cleanup_VkVideoEncodeProfileRgbConversionInfoVALVE(
     VkVideoEncodeProfileRgbConversionInfoVALVE const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *pData);
+#endif
+
 #if (VK_HEADER_VERSION >= 274 && VK_KHR_video_encode_queue) ||                                     \
     (VK_HEADER_VERSION >= 253 && VK_HEADER_VERSION <= 273 && VK_KHR_video_encode_queue &&          \
      VK_ENABLE_BETA_EXTENSIONS)
@@ -9985,6 +10035,16 @@ void cleanup_VkVideoEncodeRateControlLayerInfoKHR(
      VK_ENABLE_BETA_EXTENSIONS)
 void cleanup_VkVideoEncodeRateControlLayerInfoKHR(
     VkVideoEncodeRateControlLayerInfoKHR const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *pData);
 #endif
 
 #if VK_HEADER_VERSION >= 327 && VK_VALVE_video_encode_rgb_conversion
@@ -10633,6 +10693,14 @@ void cleanup_vk_struct(void const *pData) {
 #if VK_HEADER_VERSION >= 291 && VK_AMD_anti_lag
   if (pTemp->sType == VK_STRUCTURE_TYPE_ANTI_LAG_PRESENTATION_INFO_AMD) {
     cleanup_VkAntiLagPresentationInfoAMD((VkAntiLagPresentationInfoAMD const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+  if (pTemp->sType == VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV) {
+    cleanup_VkApplicationDriverStateRestoreInfoNV(
+        (VkApplicationDriverStateRestoreInfoNV const *)pData);
     return;
   }
 #endif
@@ -14624,6 +14692,22 @@ void cleanup_vk_struct(void const *pData) {
 #if VK_HEADER_VERSION >= 291 && VK_AMD_anti_lag
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD) {
     cleanup_VkPhysicalDeviceAntiLagFeaturesAMD((VkPhysicalDeviceAntiLagFeaturesAMD const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV) {
+    cleanup_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+        (VkPhysicalDeviceApplicationDriverStateFeaturesNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV) {
+    cleanup_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+        (VkPhysicalDeviceApplicationDriverStatePropertiesNV const *)pData);
     return;
   }
 #endif
@@ -18708,6 +18792,15 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV) {
+    cleanup_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+        (VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *)pData);
+    return;
+  }
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR) {
     cleanup_VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(
@@ -18739,6 +18832,15 @@ void cleanup_vk_struct(void const *pData) {
       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR) {
     cleanup_VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(
         (VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV) {
+    cleanup_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+        (VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *)pData);
     return;
   }
 #endif
@@ -21922,6 +22024,38 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV) {
+    cleanup_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+        (VkVideoEncodeDownsampledPictureImageCreateInfoNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV) {
+    cleanup_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+        (VkVideoEncodeDownsampledPicturesCapabilitiesNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV) {
+    cleanup_VkVideoEncodeDownsampledPicturesInfoNV(
+        (VkVideoEncodeDownsampledPicturesInfoNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV) {
+    cleanup_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+        (VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *)pData);
+    return;
+  }
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
   if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR) {
     cleanup_VkVideoEncodeFeedback2CapabilitiesKHR(
@@ -22947,6 +23081,15 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV) {
+    cleanup_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+        (VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *)pData);
+    return;
+  }
+#endif
+
 #if (VK_HEADER_VERSION >= 274 && VK_KHR_video_encode_queue) ||                                     \
     (VK_HEADER_VERSION >= 253 && VK_HEADER_VERSION <= 273 && VK_KHR_video_encode_queue &&          \
      VK_ENABLE_BETA_EXTENSIONS)
@@ -23047,6 +23190,23 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR) {
     cleanup_VkVideoEncodeRateControlLayerInfoKHR(
         (VkVideoEncodeRateControlLayerInfoKHR const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV) {
+    cleanup_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+        (VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+  if (pTemp->sType == VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV) {
+    cleanup_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+        (VkVideoEncodeRateLimitedQuantizationMapInfoNV const *)pData);
     return;
   }
 #endif
@@ -24074,6 +24234,19 @@ void cleanup_VkAntiLagPresentationInfoAMD(VkAntiLagPresentationInfoAMD const *pD
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
   free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkApplicationDriverStateRestoreInfoNV(
+    VkApplicationDriverStateRestoreInfoNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+
+  // pRestoreData - restoreDataSize
+  free((void *)pData->pRestoreData);
 }
 #endif
 
@@ -32002,6 +32175,26 @@ void cleanup_VkPhysicalDeviceAntiLagFeaturesAMD(VkPhysicalDeviceAntiLagFeaturesA
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+void cleanup_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
 #if VK_HEADER_VERSION >= 250 && VK_EXT_attachment_feedback_loop_dynamic_state
 void cleanup_VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT(
     VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT const *pData) {
@@ -38145,6 +38338,16 @@ void cleanup_VkPhysicalDeviceVideoEncodeAV1FeaturesKHR(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 void cleanup_VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(
     VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR const *pData) {
@@ -38185,6 +38388,16 @@ void cleanup_VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR(
 #if VK_HEADER_VERSION >= 302 && VK_KHR_video_encode_quantization_map
 void cleanup_VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(
     VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
@@ -44496,6 +44709,52 @@ void cleanup_VkVideoEncodeCapabilitiesKHR(VkVideoEncodeCapabilitiesKHR const *pD
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesInfoNV(
+    VkVideoEncodeDownsampledPicturesInfoNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+
+  // pDownsampledInputPictures - downsampledInputPictureCount
+  for (size_t i = 0; i < pData->downsampledInputPictureCount; ++i) {
+    cleanup_VkVideoPictureResourceInfoKHR(&pData->pDownsampledInputPictures[i]);
+  }
+  free((void *)pData->pDownsampledInputPictures);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 void cleanup_VkVideoEncodeFeedback2CapabilitiesKHR(
     VkVideoEncodeFeedback2CapabilitiesKHR const *pData) {
@@ -46298,6 +46557,16 @@ void cleanup_VkVideoEncodeProfileRgbConversionInfoVALVE(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+void cleanup_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
 #if (VK_HEADER_VERSION >= 274 && VK_KHR_video_encode_queue) ||                                     \
     (VK_HEADER_VERSION >= 253 && VK_HEADER_VERSION <= 273 && VK_KHR_video_encode_queue &&          \
      VK_ENABLE_BETA_EXTENSIONS)
@@ -46436,6 +46705,26 @@ void cleanup_VkVideoEncodeRateControlLayerInfoKHR(
      VK_ENABLE_BETA_EXTENSIONS)
 void cleanup_VkVideoEncodeRateControlLayerInfoKHR(
     VkVideoEncodeRateControlLayerInfoKHR const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+void cleanup_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);

@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 370
+#if VK_HEADER_VERSION > 371
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v371)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v371)"
 #endif
 #endif
 
@@ -156,6 +156,8 @@ char const *VkResult_to_string(VkResult result) {
     return "VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR";
   case -1000338000:
     return "VK_ERROR_COMPRESSION_EXHAUSTED_EXT";
+  case -1000432000:
+    return "VK_ERROR_INCOMPATIBLE_APPLICATION_DRIVER_STATE_NV";
   case 1000482000:
     return "VK_INCOMPATIBLE_SHADER_BINARY_EXT";
   case 1000483000:

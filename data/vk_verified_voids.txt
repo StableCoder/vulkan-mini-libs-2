@@ -25,3 +25,4 @@ VkHostAddressRangeEXT address
 VkDeviceFaultDebugInfoKHR pVendorBinaryData
 VkDeviceFaultShaderAbortMessageInfoKHR pMessageData
 VkHdrSmpteSt209450GOOGLE pMetadata
+VkApplicationDriverStateRestoreInfoNV pRestoreData

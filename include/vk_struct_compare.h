@@ -44,12 +44,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 370
+#if VK_HEADER_VERSION > 371
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v371)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v371)"
 #endif
 #endif
 
@@ -398,6 +398,11 @@ bool compare_VkAntiLagDataAMD(VkAntiLagDataAMD const *s1, VkAntiLagDataAMD const
 #if VK_HEADER_VERSION >= 291 && VK_AMD_anti_lag
 bool compare_VkAntiLagPresentationInfoAMD(VkAntiLagPresentationInfoAMD const *s1,
                                           VkAntiLagPresentationInfoAMD const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkApplicationDriverStateRestoreInfoNV(VkApplicationDriverStateRestoreInfoNV const *s1,
+                                                   VkApplicationDriverStateRestoreInfoNV const *s2);
 #endif
 
 bool compare_VkApplicationInfo(VkApplicationInfo const *s1, VkApplicationInfo const *s2);
@@ -4371,6 +4376,18 @@ bool compare_VkPhysicalDeviceAntiLagFeaturesAMD(VkPhysicalDeviceAntiLagFeaturesA
                                                 VkPhysicalDeviceAntiLagFeaturesAMD const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *s1,
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *s1,
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *s2);
+#endif
+
 #if VK_HEADER_VERSION >= 250 && VK_EXT_attachment_feedback_loop_dynamic_state
 bool compare_VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT(
     VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT const *s1,
@@ -8024,6 +8041,12 @@ bool compare_VkPhysicalDeviceVideoEncodeAV1FeaturesKHR(
     VkPhysicalDeviceVideoEncodeAV1FeaturesKHR const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *s1,
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *s2);
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 bool compare_VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(
     VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR const *s1,
@@ -8048,6 +8071,12 @@ bool compare_VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR(
 bool compare_VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(
     VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *s1,
     VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *s1,
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *s2);
 #endif
 
 #if VK_HEADER_VERSION >= 327 && VK_VALVE_video_encode_rgb_conversion
@@ -10994,6 +11023,30 @@ bool compare_VkVideoEncodeCapabilitiesKHR(VkVideoEncodeCapabilitiesKHR const *s1
                                           VkVideoEncodeCapabilitiesKHR const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *s1,
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *s1,
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesInfoNV(
+    VkVideoEncodeDownsampledPicturesInfoNV const *s1,
+    VkVideoEncodeDownsampledPicturesInfoNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *s1,
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *s2);
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 bool compare_VkVideoEncodeFeedback2CapabilitiesKHR(VkVideoEncodeFeedback2CapabilitiesKHR const *s1,
                                                    VkVideoEncodeFeedback2CapabilitiesKHR const *s2);
@@ -11799,6 +11852,12 @@ bool compare_VkVideoEncodeProfileRgbConversionInfoVALVE(
     VkVideoEncodeProfileRgbConversionInfoVALVE const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *s1,
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *s2);
+#endif
+
 #if (VK_HEADER_VERSION >= 274 && VK_KHR_video_encode_queue) ||                                     \
     (VK_HEADER_VERSION >= 253 && VK_HEADER_VERSION <= 273 && VK_KHR_video_encode_queue &&          \
      VK_ENABLE_BETA_EXTENSIONS)
@@ -11873,6 +11932,18 @@ bool compare_VkVideoEncodeRateControlLayerInfoKHR(VkVideoEncodeRateControlLayerI
      VK_ENABLE_BETA_EXTENSIONS)
 bool compare_VkVideoEncodeRateControlLayerInfoKHR(VkVideoEncodeRateControlLayerInfoKHR const *s1,
                                                   VkVideoEncodeRateControlLayerInfoKHR const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *s1,
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *s1,
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *s2);
 #endif
 
 #if VK_HEADER_VERSION >= 327 && VK_VALVE_video_encode_rgb_conversion
@@ -13159,6 +13230,25 @@ bool compare_VkAntiLagPresentationInfoAMD(VkAntiLagPresentationInfoAMD const *s1
   if ((s1->stage != s2->stage) || (s1->frameIndex != s2->frameIndex))
     return false;
 
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkApplicationDriverStateRestoreInfoNV(
+    VkApplicationDriverStateRestoreInfoNV const *s1,
+    VkApplicationDriverStateRestoreInfoNV const *s2) {
+  // local, simple types
+  if ((s1->restoreDataSize != s2->restoreDataSize))
+    return false;
+
+  // non-local members
+
+  // pRestoreData - restoreDataSize
+  if (s1->pRestoreData != s2->pRestoreData &&
+      (s1->pRestoreData == NULL || s2->pRestoreData == NULL ||
+       memcmp(s1->pRestoreData, s2->pRestoreData, s1->restoreDataSize) != 0))
+    return false;
   return true;
 }
 #endif
@@ -24231,6 +24321,30 @@ bool compare_VkPhysicalDeviceAntiLagFeaturesAMD(VkPhysicalDeviceAntiLagFeaturesA
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkPhysicalDeviceApplicationDriverStateFeaturesNV(
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *s1,
+    VkPhysicalDeviceApplicationDriverStateFeaturesNV const *s2) {
+  // local, simple types
+  if ((s1->applicationDriverState != s2->applicationDriverState))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_application_driver_state
+bool compare_VkPhysicalDeviceApplicationDriverStatePropertiesNV(
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *s1,
+    VkPhysicalDeviceApplicationDriverStatePropertiesNV const *s2) {
+  // local array members
+  if (memcmp(s1->driverStateCompatUUID, s2->driverStateCompatUUID,
+             VK_UUID_SIZE * sizeof(uint8_t)) != 0)
+    return false;
+  return true;
+}
+#endif
+
 #if VK_HEADER_VERSION >= 250 && VK_EXT_attachment_feedback_loop_dynamic_state
 bool compare_VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT(
     VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT const *s1,
@@ -33240,6 +33354,18 @@ bool compare_VkPhysicalDeviceVideoEncodeAV1FeaturesKHR(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV(
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *s1,
+    VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV const *s2) {
+  // local, simple types
+  if ((s1->videoEncodeDownsampledPictures != s2->videoEncodeDownsampledPictures))
+    return false;
+
+  return true;
+}
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 bool compare_VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR(
     VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR const *s1,
@@ -33284,6 +33410,18 @@ bool compare_VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(
     VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR const *s2) {
   // local, simple types
   if ((s1->videoEncodeQuantizationMap != s2->videoEncodeQuantizationMap))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV(
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *s1,
+    VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV const *s2) {
+  // local, simple types
+  if ((s1->videoEncodeRateLimitedQuantizationMap != s2->videoEncodeRateLimitedQuantizationMap))
     return false;
 
   return true;
@@ -41814,6 +41952,65 @@ bool compare_VkVideoEncodeCapabilitiesKHR(VkVideoEncodeCapabilitiesKHR const *s1
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPictureImageCreateInfoNV(
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *s1,
+    VkVideoEncodeDownsampledPictureImageCreateInfoNV const *s2) {
+  // local, simple types
+  if ((s1->downsampleFactors != s2->downsampleFactors))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesCapabilitiesNV(
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *s1,
+    VkVideoEncodeDownsampledPicturesCapabilitiesNV const *s2) {
+  // local, simple types
+  if ((s1->flags != s2->flags) ||
+      (s1->supportedReferenceSources != s2->supportedReferenceSources) ||
+      (s1->supportedDownsampleFactors != s2->supportedDownsampleFactors) ||
+      (s1->requiredComponents != s2->requiredComponents))
+    return false;
+
+  // local, Vulkan struct types
+  if (!compare_VkExtent2D(&s1->minEncodeInputCodedExtent, &s2->minEncodeInputCodedExtent) ||
+      !compare_VkExtent2D(&s1->downsampledPictureGranularity, &s2->downsampledPictureGranularity))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesInfoNV(
+    VkVideoEncodeDownsampledPicturesInfoNV const *s1,
+    VkVideoEncodeDownsampledPicturesInfoNV const *s2) {
+  // local, simple types
+  if ((s1->downsampleFactors != s2->downsampleFactors) ||
+      (s1->downsampledInputPictureCount != s2->downsampledInputPictureCount) ||
+      (s1->filterClass != s2->filterClass) || (s1->referenceSource != s2->referenceSource) ||
+      (s1->components != s2->components))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeDownsampledPicturesSessionCreateInfoNV(
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *s1,
+    VkVideoEncodeDownsampledPicturesSessionCreateInfoNV const *s2) {
+  // local, simple types
+  if ((s1->downsampleFactors != s2->downsampleFactors))
+    return false;
+
+  return true;
+}
+#endif
+
 #if VK_HEADER_VERSION >= 353 && VK_KHR_video_encode_feedback2
 bool compare_VkVideoEncodeFeedback2CapabilitiesKHR(
     VkVideoEncodeFeedback2CapabilitiesKHR const *s1,
@@ -44122,6 +44319,20 @@ bool compare_VkVideoEncodeProfileRgbConversionInfoVALVE(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_downsampled_pictures
+bool compare_VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV(
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *s1,
+    VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV const *s2) {
+  // local, simple types
+  if ((s1->prefersDownsampledPictures != s2->prefersDownsampledPictures) ||
+      (s1->preferredReferenceSource != s2->preferredReferenceSource) ||
+      (s1->usedDownsampleFactors != s2->usedDownsampleFactors))
+    return false;
+
+  return true;
+}
+#endif
+
 #if (VK_HEADER_VERSION >= 274 && VK_KHR_video_encode_queue) ||                                     \
     (VK_HEADER_VERSION >= 253 && VK_HEADER_VERSION <= 273 && VK_KHR_video_encode_queue &&          \
      VK_ENABLE_BETA_EXTENSIONS)
@@ -44289,6 +44500,30 @@ bool compare_VkVideoEncodeRateControlLayerInfoKHR(VkVideoEncodeRateControlLayerI
   if ((s1->averageBitrate != s2->averageBitrate) || (s1->maxBitrate != s2->maxBitrate) ||
       (s1->frameRateNumerator != s2->frameRateNumerator) ||
       (s1->frameRateDenominator != s2->frameRateDenominator))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV(
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *s1,
+    VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV const *s2) {
+  // local, simple types
+  if ((s1->rateLimitedDeltaFlags != s2->rateLimitedDeltaFlags))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 371 && VK_NV_video_encode_rate_limited_quantization_map
+bool compare_VkVideoEncodeRateLimitedQuantizationMapInfoNV(
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *s1,
+    VkVideoEncodeRateLimitedQuantizationMapInfoNV const *s2) {
+  // local, simple types
+  if ((s1->rateLimited != s2->rateLimited))
     return false;
 
   return true;
