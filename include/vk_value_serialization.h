@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 369
+#if VK_HEADER_VERSION > 370
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v369)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v369)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
 #endif
 #endif
 
@@ -178,13 +178,14 @@ STecVkSerializationResult vk_parse64(char const *pVkType,
 #include <string.h>
 
 #define cVendorCount sizeof(cVendorList) / sizeof(char const *)
-char const *cVendorList[46] = {
-    "IMG",        "AMD",   "AMDX",   "ARM",   "FSL",     "BRCM",       "NXP",     "NV",
-    "NVX",        "VIV",   "VSI",    "KDAB",  "ANDROID", "CHROMIUM",   "FUCHSIA", "GGP",
-    "GOOGLE",     "QCOM",  "LUNARG", "NZXT",  "SAMSUNG", "SEC",        "TIZEN",   "RENDERDOC",
-    "NN",         "MVK",   "KHR",    "KHX",   "EXT",     "MESA",       "INTEL",   "HUAWEI",
-    "OHOS",       "VALVE", "QNX",    "JUICE", "FB",      "RASTERGRID", "MSFT",    "SHADY",
-    "FREDEMMOTT", "MTK",   "OPENXR", "MWS",   "APEX",    "RFIVE",
+char const *cVendorList[49] = {
+    "IMG",     "AMD",   "AMDX",       "ARM",    "FSL",    "BRCM",       "NXP",
+    "NV",      "NVX",   "VIV",        "VSI",    "KDAB",   "ANDROID",    "CHROMIUM",
+    "FUCHSIA", "GGP",   "GOOGLE",     "QCOM",   "LUNARG", "NZXT",       "SAMSUNG",
+    "SEC",     "TIZEN", "RENDERDOC",  "NN",     "MVK",    "KHR",        "KHX",
+    "EXT",     "MESA",  "INTEL",      "HUAWEI", "OHOS",   "VALVE",      "QNX",
+    "JUICE",   "FB",    "RASTERGRID", "MSFT",   "SHADY",  "FREDEMMOTT", "MTK",
+    "OPENXR",  "MWS",   "APEX",       "RFIVE",  "RENKU",  "COREAVI",    "LYNX",
 };
 
 static char const *const VkFramebufferCreateFlagsStrings[2] = {
@@ -2267,104 +2268,105 @@ static uint64_t const VkAccessFlags2Values[106] = {
     0x40000000000000,   // RESERVED_54_BIT_KHR
 };
 
-static char const *const VkPipelineStageFlags2Strings[94] = {
-    "TRANSFER",                                 // 0x00001000
-    "NONE_KHR",                                 // 0
-    "TOP_OF_PIPE_BIT_KHR",                      // 0x00000001
-    "DRAW_INDIRECT_BIT_KHR",                    // 0x00000002
-    "VERTEX_INPUT_BIT_KHR",                     // 0x00000004
-    "VERTEX_SHADER_BIT_KHR",                    // 0x00000008
-    "TESSELLATION_CONTROL_SHADER_BIT_KHR",      // 0x00000010
-    "TESSELLATION_EVALUATION_SHADER_BIT_KHR",   // 0x00000020
-    "GEOMETRY_SHADER_BIT_KHR",                  // 0x00000040
-    "FRAGMENT_SHADER_BIT_KHR",                  // 0x00000080
-    "EARLY_FRAGMENT_TESTS_BIT_KHR",             // 0x00000100
-    "LATE_FRAGMENT_TESTS_BIT_KHR",              // 0x00000200
-    "COLOR_ATTACHMENT_OUTPUT_BIT_KHR",          // 0x00000400
-    "COMPUTE_SHADER_BIT_KHR",                   // 0x00000800
-    "ALL_TRANSFER_BIT_KHR",                     // 0x00001000
-    "TRANSFER_BIT_KHR",                         // 0x00001000
-    "BOTTOM_OF_PIPE_BIT_KHR",                   // 0x00002000
-    "HOST_BIT_KHR",                             // 0x00004000
-    "ALL_GRAPHICS_BIT_KHR",                     // 0x00008000
-    "ALL_COMMANDS_BIT_KHR",                     // 0x00010000
-    "COPY_BIT_KHR",                             // 0x100000000
-    "RESOLVE_BIT_KHR",                          // 0x200000000
-    "BLIT_BIT_KHR",                             // 0x400000000
-    "CLEAR_BIT_KHR",                            // 0x800000000
-    "INDEX_INPUT_BIT_KHR",                      // 0x1000000000
-    "VERTEX_ATTRIBUTE_INPUT_BIT_KHR",           // 0x2000000000
-    "PRE_RASTERIZATION_SHADERS_BIT_KHR",        // 0x4000000000
-    "COMMAND_PREPROCESS_BIT_NV",                // 0x00020000
-    "SHADING_RATE_IMAGE_BIT_NV",                // 0x00400000
-    "RAY_TRACING_SHADER_BIT_NV",                // 0x00200000
-    "ACCELERATION_STRUCTURE_BUILD_BIT_NV",      // 0x02000000
-    "TASK_SHADER_BIT_NV",                       // 0x00080000
-    "MESH_SHADER_BIT_NV",                       // 0x00100000
-    "SUBPASS_SHADING_BIT_HUAWEI",               // 0x8000000000
-    "NONE",                                     // 0
-    "TOP_OF_PIPE",                              // 0x00000001
-    "DRAW_INDIRECT",                            // 0x00000002
-    "VERTEX_INPUT",                             // 0x00000004
-    "VERTEX_SHADER",                            // 0x00000008
-    "TESSELLATION_CONTROL_SHADER",              // 0x00000010
-    "TESSELLATION_EVALUATION_SHADER",           // 0x00000020
-    "GEOMETRY_SHADER",                          // 0x00000040
-    "FRAGMENT_SHADER",                          // 0x00000080
-    "EARLY_FRAGMENT_TESTS",                     // 0x00000100
-    "LATE_FRAGMENT_TESTS",                      // 0x00000200
-    "COLOR_ATTACHMENT_OUTPUT",                  // 0x00000400
-    "COMPUTE_SHADER",                           // 0x00000800
-    "ALL_TRANSFER",                             // 0x00001000
-    "BOTTOM_OF_PIPE",                           // 0x00002000
-    "HOST",                                     // 0x00004000
-    "ALL_GRAPHICS",                             // 0x00008000
-    "ALL_COMMANDS",                             // 0x00010000
-    "COPY",                                     // 0x100000000
-    "RESOLVE",                                  // 0x200000000
-    "BLIT",                                     // 0x400000000
-    "CLEAR",                                    // 0x800000000
-    "INDEX_INPUT",                              // 0x1000000000
-    "VERTEX_ATTRIBUTE_INPUT",                   // 0x2000000000
-    "PRE_RASTERIZATION_SHADERS",                // 0x4000000000
-    "VIDEO_DECODE_BIT_KHR",                     // 0x04000000
-    "VIDEO_ENCODE_BIT_KHR",                     // 0x08000000
-    "TRANSFORM_FEEDBACK_BIT_EXT",               // 0x01000000
-    "CONDITIONAL_RENDERING_BIT_EXT",            // 0x00040000
-    "FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR", // 0x00400000
-    "ACCELERATION_STRUCTURE_BUILD_BIT_KHR",     // 0x02000000
-    "RAY_TRACING_SHADER_BIT_KHR",               // 0x00200000
-    "FRAGMENT_DENSITY_PROCESS_BIT_EXT",         // 0x00800000
-    "INVOCATION_MASK_BIT_HUAWEI",               // 0x10000000000
-    "RESERVED_387_BIT_KHR",                     // 0x10000000
-    "RESERVED_29_BIT_NV",                       // 0x20000000
-    "RESERVED_30_BIT_NV",                       // 0x40000000
-    "ACCELERATION_STRUCTURE_COPY_BIT_KHR",      // 0x10000000
-    "TASK_SHADER_BIT_EXT",                      // 0x00080000
-    "MESH_SHADER_BIT_EXT",                      // 0x00100000
-    "MICROMAP_BUILD_BIT_EXT",                   // 0x40000000
-    "OPTICAL_FLOW_BIT_NV",                      // 0x20000000
-    "RESEVED_41_BIT_HUAWEI",                    // 0x20000000000
-    "CLUSTER_CULLING_SHADER_BIT_HUAWEI",        // 0x20000000000
-    "RESERVED_43_BIT_ARM",                      // 0x80000000000
-    "RESERVED_42_BIT_EXT",                      // 0x40000000000
-    "SUBPASS_SHADER_BIT_HUAWEI",                // 0x8000000000
-    "RESERVED_44_BIT_NV",                       // 0x100000000000
-    "RESERVED_45_BIT_NV",                       // 0x200000000000
-    "COMMAND_PREPROCESS_BIT_EXT",               // 0x00020000
-    "RESERVED_46_BIT_NV",                       // 0x400000000000
-    "CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV", // 0x100000000000
-    "DATA_GRAPH_BIT_ARM",                       // 0x40000000000
-    "RESERVED_47_BIT_KHR",                      // 0x800000000000
-    "COPY_INDIRECT_BIT_KHR",                    // 0x400000000000
-    "MEMORY_DECOMPRESSION_BIT_EXT",             // 0x200000000000
-    "RESERVED_48_BIT_HUAWEI",                   // 0x1000000000000
-    "RESERVED_49_BIT_EXT",                      // 0x2000000000000
-    "RESERVED_31_BIT_AMD",                      // 0x80000000
-    "RESERVED_50_BIT_KHR",                      // 0x4000000000000
+static char const *const VkPipelineStageFlags2Strings[95] = {
+    "TRANSFER",                                  // 0x00001000
+    "NONE_KHR",                                  // 0
+    "TOP_OF_PIPE_BIT_KHR",                       // 0x00000001
+    "DRAW_INDIRECT_BIT_KHR",                     // 0x00000002
+    "VERTEX_INPUT_BIT_KHR",                      // 0x00000004
+    "VERTEX_SHADER_BIT_KHR",                     // 0x00000008
+    "TESSELLATION_CONTROL_SHADER_BIT_KHR",       // 0x00000010
+    "TESSELLATION_EVALUATION_SHADER_BIT_KHR",    // 0x00000020
+    "GEOMETRY_SHADER_BIT_KHR",                   // 0x00000040
+    "FRAGMENT_SHADER_BIT_KHR",                   // 0x00000080
+    "EARLY_FRAGMENT_TESTS_BIT_KHR",              // 0x00000100
+    "LATE_FRAGMENT_TESTS_BIT_KHR",               // 0x00000200
+    "COLOR_ATTACHMENT_OUTPUT_BIT_KHR",           // 0x00000400
+    "COMPUTE_SHADER_BIT_KHR",                    // 0x00000800
+    "ALL_TRANSFER_BIT_KHR",                      // 0x00001000
+    "TRANSFER_BIT_KHR",                          // 0x00001000
+    "BOTTOM_OF_PIPE_BIT_KHR",                    // 0x00002000
+    "HOST_BIT_KHR",                              // 0x00004000
+    "ALL_GRAPHICS_BIT_KHR",                      // 0x00008000
+    "ALL_COMMANDS_BIT_KHR",                      // 0x00010000
+    "COPY_BIT_KHR",                              // 0x100000000
+    "RESOLVE_BIT_KHR",                           // 0x200000000
+    "BLIT_BIT_KHR",                              // 0x400000000
+    "CLEAR_BIT_KHR",                             // 0x800000000
+    "INDEX_INPUT_BIT_KHR",                       // 0x1000000000
+    "VERTEX_ATTRIBUTE_INPUT_BIT_KHR",            // 0x2000000000
+    "PRE_RASTERIZATION_SHADERS_BIT_KHR",         // 0x4000000000
+    "COMMAND_PREPROCESS_BIT_NV",                 // 0x00020000
+    "SHADING_RATE_IMAGE_BIT_NV",                 // 0x00400000
+    "RAY_TRACING_SHADER_BIT_NV",                 // 0x00200000
+    "ACCELERATION_STRUCTURE_BUILD_BIT_NV",       // 0x02000000
+    "TASK_SHADER_BIT_NV",                        // 0x00080000
+    "MESH_SHADER_BIT_NV",                        // 0x00100000
+    "SUBPASS_SHADING_BIT_HUAWEI",                // 0x8000000000
+    "CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV",  // 0x100000000000
+    "NONE",                                      // 0
+    "TOP_OF_PIPE",                               // 0x00000001
+    "DRAW_INDIRECT",                             // 0x00000002
+    "VERTEX_INPUT",                              // 0x00000004
+    "VERTEX_SHADER",                             // 0x00000008
+    "TESSELLATION_CONTROL_SHADER",               // 0x00000010
+    "TESSELLATION_EVALUATION_SHADER",            // 0x00000020
+    "GEOMETRY_SHADER",                           // 0x00000040
+    "FRAGMENT_SHADER",                           // 0x00000080
+    "EARLY_FRAGMENT_TESTS",                      // 0x00000100
+    "LATE_FRAGMENT_TESTS",                       // 0x00000200
+    "COLOR_ATTACHMENT_OUTPUT",                   // 0x00000400
+    "COMPUTE_SHADER",                            // 0x00000800
+    "ALL_TRANSFER",                              // 0x00001000
+    "BOTTOM_OF_PIPE",                            // 0x00002000
+    "HOST",                                      // 0x00004000
+    "ALL_GRAPHICS",                              // 0x00008000
+    "ALL_COMMANDS",                              // 0x00010000
+    "COPY",                                      // 0x100000000
+    "RESOLVE",                                   // 0x200000000
+    "BLIT",                                      // 0x400000000
+    "CLEAR",                                     // 0x800000000
+    "INDEX_INPUT",                               // 0x1000000000
+    "VERTEX_ATTRIBUTE_INPUT",                    // 0x2000000000
+    "PRE_RASTERIZATION_SHADERS",                 // 0x4000000000
+    "VIDEO_DECODE_BIT_KHR",                      // 0x04000000
+    "VIDEO_ENCODE_BIT_KHR",                      // 0x08000000
+    "TRANSFORM_FEEDBACK_BIT_EXT",                // 0x01000000
+    "CONDITIONAL_RENDERING_BIT_EXT",             // 0x00040000
+    "FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR",  // 0x00400000
+    "ACCELERATION_STRUCTURE_BUILD_BIT_KHR",      // 0x02000000
+    "RAY_TRACING_SHADER_BIT_KHR",                // 0x00200000
+    "FRAGMENT_DENSITY_PROCESS_BIT_EXT",          // 0x00800000
+    "INVOCATION_MASK_BIT_HUAWEI",                // 0x10000000000
+    "RESERVED_387_BIT_KHR",                      // 0x10000000
+    "RESERVED_29_BIT_NV",                        // 0x20000000
+    "RESERVED_30_BIT_NV",                        // 0x40000000
+    "ACCELERATION_STRUCTURE_COPY_BIT_KHR",       // 0x10000000
+    "TASK_SHADER_BIT_EXT",                       // 0x00080000
+    "MESH_SHADER_BIT_EXT",                       // 0x00100000
+    "MICROMAP_BUILD_BIT_EXT",                    // 0x40000000
+    "OPTICAL_FLOW_BIT_NV",                       // 0x20000000
+    "RESEVED_41_BIT_HUAWEI",                     // 0x20000000000
+    "CLUSTER_CULLING_SHADER_BIT_HUAWEI",         // 0x20000000000
+    "RESERVED_43_BIT_ARM",                       // 0x80000000000
+    "RESERVED_42_BIT_EXT",                       // 0x40000000000
+    "SUBPASS_SHADER_BIT_HUAWEI",                 // 0x8000000000
+    "RESERVED_44_BIT_NV",                        // 0x100000000000
+    "RESERVED_45_BIT_NV",                        // 0x200000000000
+    "COMMAND_PREPROCESS_BIT_EXT",                // 0x00020000
+    "RESERVED_46_BIT_NV",                        // 0x400000000000
+    "DATA_GRAPH_BIT_ARM",                        // 0x40000000000
+    "RESERVED_47_BIT_KHR",                       // 0x800000000000
+    "COPY_INDIRECT_BIT_KHR",                     // 0x400000000000
+    "MEMORY_DECOMPRESSION_BIT_EXT",              // 0x200000000000
+    "RESERVED_48_BIT_HUAWEI",                    // 0x1000000000000
+    "RESERVED_49_BIT_EXT",                       // 0x2000000000000
+    "RESERVED_31_BIT_AMD",                       // 0x80000000
+    "RESERVED_50_BIT_KHR",                       // 0x4000000000000
+    "CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT", // 0x100000000000
 };
 
-static uint64_t const VkPipelineStageFlags2Values[94] = {
+static uint64_t const VkPipelineStageFlags2Values[95] = {
     0x00001000,      // TRANSFER
     0,               // NONE_KHR
     0x00000001,      // TOP_OF_PIPE_BIT_KHR
@@ -2399,6 +2401,7 @@ static uint64_t const VkPipelineStageFlags2Values[94] = {
     0x00080000,      // TASK_SHADER_BIT_NV
     0x00100000,      // MESH_SHADER_BIT_NV
     0x8000000000,    // SUBPASS_SHADING_BIT_HUAWEI
+    0x100000000000,  // CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV
     0,               // NONE
     0x00000001,      // TOP_OF_PIPE
     0x00000002,      // DRAW_INDIRECT
@@ -2450,7 +2453,6 @@ static uint64_t const VkPipelineStageFlags2Values[94] = {
     0x200000000000,  // RESERVED_45_BIT_NV
     0x00020000,      // COMMAND_PREPROCESS_BIT_EXT
     0x400000000000,  // RESERVED_46_BIT_NV
-    0x100000000000,  // CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV
     0x40000000000,   // DATA_GRAPH_BIT_ARM
     0x800000000000,  // RESERVED_47_BIT_KHR
     0x400000000000,  // COPY_INDIRECT_BIT_KHR
@@ -2459,6 +2461,7 @@ static uint64_t const VkPipelineStageFlags2Values[94] = {
     0x2000000000000, // RESERVED_49_BIT_EXT
     0x80000000,      // RESERVED_31_BIT_AMD
     0x4000000000000, // RESERVED_50_BIT_KHR
+    0x100000000000,  // CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_EXT
 };
 
 static char const *const VkFormatFeatureFlags2Strings[118] = {
@@ -3667,7 +3670,7 @@ static uint32_t const VkExternalMemoryFeatureFlagsValues[6] = {
     0x00000004, // IMPORTABLE
 };
 
-static char const *const VkExternalSemaphoreHandleTypeFlagsStrings[15] = {
+static char const *const VkExternalSemaphoreHandleTypeFlagsStrings[16] = {
     "OPAQUE_FD_BIT_KHR",        // 0x00000001
     "OPAQUE_WIN32_BIT_KHR",     // 0x00000002
     "OPAQUE_WIN32_KMT_BIT_KHR", // 0x00000004
@@ -3683,9 +3686,10 @@ static char const *const VkExternalSemaphoreHandleTypeFlagsStrings[15] = {
     "RESERVED_6_BIT_NV",        // 0x00000040
     "ZIRCON_EVENT_BIT_FUCHSIA", // 0x00000080
     "SCI_SYNC_OBJ_BIT_NV",      // 0x00000020
+    "DRM_SYNCOBJ_BIT_EXT",      // 0x00000100
 };
 
-static uint32_t const VkExternalSemaphoreHandleTypeFlagsValues[15] = {
+static uint32_t const VkExternalSemaphoreHandleTypeFlagsValues[16] = {
     0x00000001, // OPAQUE_FD_BIT_KHR
     0x00000002, // OPAQUE_WIN32_BIT_KHR
     0x00000004, // OPAQUE_WIN32_KMT_BIT_KHR
@@ -3701,6 +3705,7 @@ static uint32_t const VkExternalSemaphoreHandleTypeFlagsValues[15] = {
     0x00000040, // RESERVED_6_BIT_NV
     0x00000080, // ZIRCON_EVENT_BIT_FUCHSIA
     0x00000020, // SCI_SYNC_OBJ_BIT_NV
+    0x00000100, // DRM_SYNCOBJ_BIT_EXT
 };
 
 static char const *const VkExternalSemaphoreFeatureFlagsStrings[4] = {
@@ -7909,7 +7914,7 @@ static int32_t const VkScopeKHRValues[8] = {
     5, // QUEUE_FAMILY
 };
 
-static char const *const VkComponentTypeKHRStrings[34] = {
+static char const *const VkComponentTypeKHRStrings[36] = {
     "FLOAT16_NV",               // 0
     "FLOAT32_NV",               // 1
     "FLOAT64_NV",               // 2
@@ -7921,6 +7926,8 @@ static char const *const VkComponentTypeKHRStrings[34] = {
     "UINT16_NV",                // 8
     "UINT32_NV",                // 9
     "UINT64_NV",                // 10
+    "SINT8_PACKED_NV",          // 1000491000
+    "UINT8_PACKED_NV",          // 1000491001
     "FLOAT_E4M3_NV",            // 1000491002
     "FLOAT_E5M2_NV",            // 1000491003
     "FLOAT16",                  // 0
@@ -7934,8 +7941,6 @@ static char const *const VkComponentTypeKHRStrings[34] = {
     "UINT16",                   // 8
     "UINT32",                   // 9
     "UINT64",                   // 10
-    "SINT8_PACKED_NV",          // 1000491000
-    "UINT8_PACKED_NV",          // 1000491001
     "BFLOAT16",                 // 1000141000
     "FLOAT8_E4M3_EXT",          // 1000491002
     "FLOAT8_E5M2_EXT",          // 1000491003
@@ -7944,9 +7949,11 @@ static char const *const VkComponentTypeKHRStrings[34] = {
     "FLOAT4_E2M1_EXT",          // 1000672002
     "FLOAT8_UNSIGNED_E8M0_EXT", // 1000672003
     "MXINT8_EXT",               // 1000672004
+    "SINT8_PACKED_EXT",         // 1000491000
+    "UINT8_PACKED_EXT",         // 1000491001
 };
 
-static int32_t const VkComponentTypeKHRValues[34] = {
+static int32_t const VkComponentTypeKHRValues[36] = {
     0,          // FLOAT16_NV
     1,          // FLOAT32_NV
     2,          // FLOAT64_NV
@@ -7958,6 +7965,8 @@ static int32_t const VkComponentTypeKHRValues[34] = {
     8,          // UINT16_NV
     9,          // UINT32_NV
     10,         // UINT64_NV
+    1000491000, // SINT8_PACKED_NV
+    1000491001, // UINT8_PACKED_NV
     1000491002, // FLOAT_E4M3_NV
     1000491003, // FLOAT_E5M2_NV
     0,          // FLOAT16
@@ -7971,8 +7980,6 @@ static int32_t const VkComponentTypeKHRValues[34] = {
     8,          // UINT16
     9,          // UINT32
     10,         // UINT64
-    1000491000, // SINT8_PACKED_NV
-    1000491001, // UINT8_PACKED_NV
     1000141000, // BFLOAT16
     1000491002, // FLOAT8_E4M3_EXT
     1000491003, // FLOAT8_E5M2_EXT
@@ -7981,6 +7988,8 @@ static int32_t const VkComponentTypeKHRValues[34] = {
     1000672002, // FLOAT4_E2M1_EXT
     1000672003, // FLOAT8_UNSIGNED_E8M0_EXT
     1000672004, // MXINT8_EXT
+    1000491000, // SINT8_PACKED_EXT
+    1000491001, // UINT8_PACKED_EXT
 };
 
 static char const *const VkCubicFilterWeightsQCOMStrings[4] = {
@@ -8051,14 +8060,22 @@ static int32_t const VkDepthClampModeEXTValues[2] = {
     1, // USER_DEFINED_RANGE
 };
 
-static char const *const VkCooperativeVectorMatrixLayoutNVStrings[4] = {
-    "ROW_MAJOR",           // 0
-    "COLUMN_MAJOR",        // 1
-    "INFERENCING_OPTIMAL", // 2
-    "TRAINING_OPTIMAL",    // 3
+static char const *const VkCooperativeVectorMatrixLayoutEXTStrings[8] = {
+    "ROW_MAJOR_NV",           // 0
+    "COLUMN_MAJOR_NV",        // 1
+    "INFERENCING_OPTIMAL_NV", // 2
+    "TRAINING_OPTIMAL_NV",    // 3
+    "ROW_MAJOR",              // 0
+    "COLUMN_MAJOR",           // 1
+    "INFERENCING_OPTIMAL",    // 2
+    "TRAINING_OPTIMAL",       // 3
 };
 
-static int32_t const VkCooperativeVectorMatrixLayoutNVValues[4] = {
+static int32_t const VkCooperativeVectorMatrixLayoutEXTValues[8] = {
+    0, // ROW_MAJOR_NV
+    1, // COLUMN_MAJOR_NV
+    2, // INFERENCING_OPTIMAL_NV
+    3, // TRAINING_OPTIMAL_NV
     0, // ROW_MAJOR
     1, // COLUMN_MAJOR
     2, // INFERENCING_OPTIMAL
@@ -10078,7 +10095,7 @@ static ValueSet const cValueSets[443] = {
      VkDeviceDiagnosticsConfigFlagsNVValues, 4, ENUM_TYPE_FLAG32},
     {"VkRefreshObjectFlagsKHR", NULL, NULL, 0, ENUM_TYPE_FLAG32},
     {"VkAccessFlags2", VkAccessFlags2Strings, VkAccessFlags2Values, 106, ENUM_TYPE_FLAG64},
-    {"VkPipelineStageFlags2", VkPipelineStageFlags2Strings, VkPipelineStageFlags2Values, 94,
+    {"VkPipelineStageFlags2", VkPipelineStageFlags2Strings, VkPipelineStageFlags2Values, 95,
      ENUM_TYPE_FLAG64},
     {"VkAccelerationStructureMotionInfoFlagsNV", NULL, NULL, 0, ENUM_TYPE_FLAG32},
     {"VkAccelerationStructureMotionInstanceFlagsNV", NULL, NULL, 0, ENUM_TYPE_FLAG32},
@@ -10180,7 +10197,7 @@ static ValueSet const cValueSets[443] = {
     {"VkExternalMemoryFeatureFlags", VkExternalMemoryFeatureFlagsStrings,
      VkExternalMemoryFeatureFlagsValues, 6, ENUM_TYPE_FLAG32},
     {"VkExternalSemaphoreHandleTypeFlags", VkExternalSemaphoreHandleTypeFlagsStrings,
-     VkExternalSemaphoreHandleTypeFlagsValues, 15, ENUM_TYPE_FLAG32},
+     VkExternalSemaphoreHandleTypeFlagsValues, 16, ENUM_TYPE_FLAG32},
     {"VkExternalSemaphoreFeatureFlags", VkExternalSemaphoreFeatureFlagsStrings,
      VkExternalSemaphoreFeatureFlagsValues, 4, ENUM_TYPE_FLAG32},
     {"VkSemaphoreImportFlags", VkSemaphoreImportFlagsStrings, VkSemaphoreImportFlagsValues, 2,
@@ -10529,7 +10546,7 @@ static ValueSet const cValueSets[443] = {
     {"VkShaderCodeTypeEXT", VkShaderCodeTypeEXTStrings, VkShaderCodeTypeEXTValues, 2,
      ENUM_TYPE_ENUM},
     {"VkScopeKHR", VkScopeKHRStrings, VkScopeKHRValues, 8, ENUM_TYPE_ENUM},
-    {"VkComponentTypeKHR", VkComponentTypeKHRStrings, VkComponentTypeKHRValues, 34, ENUM_TYPE_ENUM},
+    {"VkComponentTypeKHR", VkComponentTypeKHRStrings, VkComponentTypeKHRValues, 36, ENUM_TYPE_ENUM},
     {"VkCubicFilterWeightsQCOM", VkCubicFilterWeightsQCOMStrings, VkCubicFilterWeightsQCOMValues, 4,
      ENUM_TYPE_ENUM},
     {"VkBlockMatchWindowCompareModeQCOM", VkBlockMatchWindowCompareModeQCOMStrings,
@@ -10542,8 +10559,8 @@ static ValueSet const cValueSets[443] = {
      VkCompressedTriangleFormatAMDXValues, 1, ENUM_TYPE_ENUM},
     {"VkDepthClampModeEXT", VkDepthClampModeEXTStrings, VkDepthClampModeEXTValues, 2,
      ENUM_TYPE_ENUM},
-    {"VkCooperativeVectorMatrixLayoutNV", VkCooperativeVectorMatrixLayoutNVStrings,
-     VkCooperativeVectorMatrixLayoutNVValues, 4, ENUM_TYPE_ENUM},
+    {"VkCooperativeVectorMatrixLayoutEXT", VkCooperativeVectorMatrixLayoutEXTStrings,
+     VkCooperativeVectorMatrixLayoutEXTValues, 8, ENUM_TYPE_ENUM},
     {"VkTensorTilingARM", VkTensorTilingARMStrings, VkTensorTilingARMValues, 7, ENUM_TYPE_ENUM},
     {"VkDataGraphPipelinePropertyARM", VkDataGraphPipelinePropertyARMStrings,
      VkDataGraphPipelinePropertyARMValues, 4, ENUM_TYPE_ENUM},

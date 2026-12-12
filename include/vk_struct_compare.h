@@ -44,12 +44,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 369
+#if VK_HEADER_VERSION > 370
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v369)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v369)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
 #endif
 #endif
 
@@ -1193,7 +1193,19 @@ bool compare_VkConformanceVersionKHR(VkConformanceVersionKHR const *s1,
                                      VkConformanceVersionKHR const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkConvertCooperativeVectorMatrixInfoEXT(
+    VkConvertCooperativeVectorMatrixInfoEXT const *s1,
+    VkConvertCooperativeVectorMatrixInfoEXT const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+bool compare_VkConvertCooperativeVectorMatrixInfoNV(
+    VkConvertCooperativeVectorMatrixInfoNV const *s1,
+    VkConvertCooperativeVectorMatrixInfoNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 bool compare_VkConvertCooperativeVectorMatrixInfoNV(
     VkConvertCooperativeVectorMatrixInfoNV const *s1,
     VkConvertCooperativeVectorMatrixInfoNV const *s2);
@@ -1220,7 +1232,17 @@ bool compare_VkCooperativeMatrixPropertiesNV(VkCooperativeMatrixPropertiesNV con
                                              VkCooperativeMatrixPropertiesNV const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkCooperativeVectorPropertiesEXT(VkCooperativeVectorPropertiesEXT const *s1,
+                                              VkCooperativeVectorPropertiesEXT const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+bool compare_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *s1,
+                                             VkCooperativeVectorPropertiesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 bool compare_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *s1,
                                              VkCooperativeVectorPropertiesNV const *s2);
 #endif
@@ -4589,13 +4611,31 @@ bool compare_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     VkPhysicalDeviceCooperativeMatrixPropertiesNV const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorFeaturesEXT(
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *s1,
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *s2);
+#endif
+
 #if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
 bool compare_VkPhysicalDeviceCooperativeVectorFeaturesNV(
     VkPhysicalDeviceCooperativeVectorFeaturesNV const *s1,
     VkPhysicalDeviceCooperativeVectorFeaturesNV const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorPropertiesEXT(
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *s1,
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorPropertiesNV(
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *s1,
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 bool compare_VkPhysicalDeviceCooperativeVectorPropertiesNV(
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *s1,
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *s2);
@@ -5172,6 +5212,12 @@ bool compare_VkPhysicalDeviceExternalSciSync2FeaturesNV(
 bool compare_VkPhysicalDeviceExternalSciSyncFeaturesNV(
     VkPhysicalDeviceExternalSciSyncFeaturesNV const *s1,
     VkPhysicalDeviceExternalSciSyncFeaturesNV const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_EXT_external_semaphore_drm_syncobj
+bool compare_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *s1,
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *s2);
 #endif
 
 #if VK_VERSION_1_1
@@ -6523,13 +6569,15 @@ bool compare_VkPhysicalDevicePointClippingPropertiesKHR(
     VkPhysicalDevicePointClippingPropertiesKHR const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 bool compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *s1,
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 bool compare_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *s1,
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *s2);
@@ -7173,8 +7221,9 @@ bool compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD const *s2);
 #endif
 
-#if VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                        \
-    VK_AMD_shader_early_and_late_fragment_tests
+#if (VK_HEADER_VERSION >= 370 && VK_EXT_shader_early_and_late_fragment_tests) ||                   \
+    (VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                       \
+     VK_AMD_shader_early_and_late_fragment_tests)
 bool compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *s1,
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *s2);
@@ -8131,6 +8180,12 @@ bool compare_VkPhysicalDeviceYcbcrDegammaFeaturesQCOM(
 bool compare_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *s1,
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *s2);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+bool compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *s1,
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *s2);
 #endif
 
 #if VK_HEADER_VERSION >= 315 && VK_EXT_zero_initialize_device_memory
@@ -12136,6 +12191,12 @@ bool compare_VkXlibSurfaceCreateInfoKHR(VkXlibSurfaceCreateInfoKHR const *s1,
                                         VkXlibSurfaceCreateInfoKHR const *s2);
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+bool compare_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *s1,
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *s2);
+#endif
+
 #ifdef VK_STRUCT_COMPARE_CONFIG_MAIN
 
 #include <string.h>
@@ -15386,7 +15447,32 @@ bool compare_VkConformanceVersionKHR(VkConformanceVersionKHR const *s1,
 }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkConvertCooperativeVectorMatrixInfoEXT(
+    VkConvertCooperativeVectorMatrixInfoEXT const *s1,
+    VkConvertCooperativeVectorMatrixInfoEXT const *s2) {
+  // local, simple types
+  if ((s1->srcSize != s2->srcSize) || (s1->srcComponentType != s2->srcComponentType) ||
+      (s1->dstComponentType != s2->dstComponentType) || (s1->numRows != s2->numRows) ||
+      (s1->numColumns != s2->numColumns) || (s1->srcLayout != s2->srcLayout) ||
+      (s1->srcStride != s2->srcStride) || (s1->dstLayout != s2->dstLayout) ||
+      (s1->dstStride != s2->dstStride))
+    return false;
+
+  // union types (no selector)
+  if (memcmp(&s1->srcData, &s2->srcData, sizeof(VkDeviceOrHostAddressConstKHR)) != 0 ||
+      memcmp(&s1->dstData, &s2->dstData, sizeof(VkDeviceOrHostAddressKHR)) != 0)
+    return false;
+
+  // non-local members
+  if (s1->pDstSize != s2->pDstSize)
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
 bool compare_VkConvertCooperativeVectorMatrixInfoNV(
     VkConvertCooperativeVectorMatrixInfoNV const *s1,
     VkConvertCooperativeVectorMatrixInfoNV const *s2) {
@@ -15401,6 +15487,26 @@ bool compare_VkConvertCooperativeVectorMatrixInfoNV(
   // union types (no selector)
   if (memcmp(&s1->srcData, &s2->srcData, sizeof(VkDeviceOrHostAddressConstKHR)) != 0 ||
       memcmp(&s1->dstData, &s2->dstData, sizeof(VkDeviceOrHostAddressKHR)) != 0)
+    return false;
+
+  // non-local members
+  if (s1->pDstSize != s2->pDstSize)
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
+bool compare_VkConvertCooperativeVectorMatrixInfoNV(
+    VkConvertCooperativeVectorMatrixInfoNV const *s1,
+    VkConvertCooperativeVectorMatrixInfoNV const *s2) {
+  // local, simple types
+  if ((s1->srcSize != s2->srcSize) || (s1->srcComponentType != s2->srcComponentType) ||
+      (s1->dstComponentType != s2->dstComponentType) || (s1->numRows != s2->numRows) ||
+      (s1->numColumns != s2->numColumns) || (s1->srcLayout != s2->srcLayout) ||
+      (s1->srcStride != s2->srcStride) || (s1->dstLayout != s2->dstLayout) ||
+      (s1->dstStride != s2->dstStride))
     return false;
 
   // non-local members
@@ -15467,7 +15573,35 @@ bool compare_VkCooperativeMatrixPropertiesNV(VkCooperativeMatrixPropertiesNV con
 }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkCooperativeVectorPropertiesEXT(VkCooperativeVectorPropertiesEXT const *s1,
+                                              VkCooperativeVectorPropertiesEXT const *s2) {
+  // local, simple types
+  if ((s1->inputType != s2->inputType) || (s1->inputInterpretation != s2->inputInterpretation) ||
+      (s1->matrixInterpretation != s2->matrixInterpretation) ||
+      (s1->biasInterpretation != s2->biasInterpretation) || (s1->resultType != s2->resultType) ||
+      (s1->transpose != s2->transpose))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+bool compare_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *s1,
+                                             VkCooperativeVectorPropertiesNV const *s2) {
+  // local, simple types
+  if ((s1->inputType != s2->inputType) || (s1->inputInterpretation != s2->inputInterpretation) ||
+      (s1->matrixInterpretation != s2->matrixInterpretation) ||
+      (s1->biasInterpretation != s2->biasInterpretation) || (s1->resultType != s2->resultType) ||
+      (s1->transpose != s2->transpose))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 bool compare_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *s1,
                                              VkCooperativeVectorPropertiesNV const *s2) {
   // local, simple types
@@ -24648,6 +24782,20 @@ bool compare_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorFeaturesEXT(
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *s1,
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *s2) {
+  // local, simple types
+  if ((s1->cooperativeVector != s2->cooperativeVector) ||
+      (s1->cooperativeVectorTraining != s2->cooperativeVectorTraining) ||
+      (s1->cooperativeVectorRobustBufferAccess != s2->cooperativeVectorRobustBufferAccess))
+    return false;
+
+  return true;
+}
+#endif
+
 #if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
 bool compare_VkPhysicalDeviceCooperativeVectorFeaturesNV(
     VkPhysicalDeviceCooperativeVectorFeaturesNV const *s1,
@@ -24661,7 +24809,41 @@ bool compare_VkPhysicalDeviceCooperativeVectorFeaturesNV(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorPropertiesEXT(
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *s1,
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *s2) {
+  // local, simple types
+  if ((s1->cooperativeVectorSupportedStages != s2->cooperativeVectorSupportedStages) ||
+      (s1->cooperativeVectorTrainingFloat16Accumulation !=
+       s2->cooperativeVectorTrainingFloat16Accumulation) ||
+      (s1->cooperativeVectorTrainingFloat32Accumulation !=
+       s2->cooperativeVectorTrainingFloat32Accumulation) ||
+      (s1->maxCooperativeVectorComponents != s2->maxCooperativeVectorComponents))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+bool compare_VkPhysicalDeviceCooperativeVectorPropertiesNV(
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *s1,
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *s2) {
+  // local, simple types
+  if ((s1->cooperativeVectorSupportedStages != s2->cooperativeVectorSupportedStages) ||
+      (s1->cooperativeVectorTrainingFloat16Accumulation !=
+       s2->cooperativeVectorTrainingFloat16Accumulation) ||
+      (s1->cooperativeVectorTrainingFloat32Accumulation !=
+       s2->cooperativeVectorTrainingFloat32Accumulation) ||
+      (s1->maxCooperativeVectorComponents != s2->maxCooperativeVectorComponents))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 bool compare_VkPhysicalDeviceCooperativeVectorPropertiesNV(
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *s1,
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *s2) {
@@ -26277,6 +26459,18 @@ bool compare_VkPhysicalDeviceExternalSciSyncFeaturesNV(
   // local, simple types
   if ((s1->sciSyncFence != s2->sciSyncFence) || (s1->sciSyncSemaphore != s2->sciSyncSemaphore) ||
       (s1->sciSyncImport != s2->sciSyncImport) || (s1->sciSyncExport != s2->sciSyncExport))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_EXT_external_semaphore_drm_syncobj
+bool compare_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *s1,
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *s2) {
+  // local, simple types
+  if ((s1->externalSemaphoreDrmSyncobj != s2->externalSemaphoreDrmSyncobj))
     return false;
 
   return true;
@@ -29612,7 +29806,8 @@ bool compare_VkPhysicalDevicePointClippingPropertiesKHR(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 bool compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *s1,
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *s2) {
@@ -29638,7 +29833,8 @@ bool compare_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 bool compare_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *s1,
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *s2) {
@@ -31091,8 +31287,9 @@ bool compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                        \
-    VK_AMD_shader_early_and_late_fragment_tests
+#if (VK_HEADER_VERSION >= 370 && VK_EXT_shader_early_and_late_fragment_tests) ||                   \
+    (VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                       \
+     VK_AMD_shader_early_and_late_fragment_tests)
 bool compare_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *s1,
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *s2) {
@@ -33715,6 +33912,18 @@ bool compare_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *s2) {
   // local, simple types
   if ((s1->ycbcrImageArrays != s2->ycbcrImageArrays))
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+bool compare_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *s1,
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *s2) {
+  // local, simple types
+  if ((s1->ycbcrImageMipmaps != s2->ycbcrImageMipmaps))
     return false;
 
   return true;
@@ -44940,6 +45149,20 @@ bool compare_VkXlibSurfaceCreateInfoKHR(VkXlibSurfaceCreateInfoKHR const *s1,
 
   // non-local members
   if (s1->dpy != s2->dpy)
+    return false;
+
+  return true;
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+bool compare_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *s1,
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *s2) {
+  // local, simple types
+  if ((s1->multiLevelViews != s2->multiLevelViews) ||
+      (s1->multiLevelYcbcrConversion != s2->multiLevelYcbcrConversion) ||
+      (s1->preciseLevelDimensions != s2->preciseLevelDimensions))
     return false;
 
   return true;

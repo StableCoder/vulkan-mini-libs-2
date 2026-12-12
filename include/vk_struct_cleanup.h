@@ -37,12 +37,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 369
+#if VK_HEADER_VERSION > 370
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v369)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v370)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v369)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v370)"
 #endif
 #endif
 
@@ -1010,7 +1010,17 @@ void cleanup_VkConformanceVersionKHR(VkConformanceVersionKHR const *pData);
 void cleanup_VkConformanceVersionKHR(VkConformanceVersionKHR const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkConvertCooperativeVectorMatrixInfoEXT(
+    VkConvertCooperativeVectorMatrixInfoEXT const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkConvertCooperativeVectorMatrixInfoNV(
+    VkConvertCooperativeVectorMatrixInfoNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkConvertCooperativeVectorMatrixInfoNV(
     VkConvertCooperativeVectorMatrixInfoNV const *pData);
 #endif
@@ -1032,7 +1042,15 @@ void cleanup_VkCooperativeMatrixPropertiesKHR(VkCooperativeMatrixPropertiesKHR c
 void cleanup_VkCooperativeMatrixPropertiesNV(VkCooperativeMatrixPropertiesNV const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkCooperativeVectorPropertiesEXT(VkCooperativeVectorPropertiesEXT const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *pData);
 #endif
 
@@ -3862,12 +3880,27 @@ void cleanup_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
     VkPhysicalDeviceCooperativeMatrixPropertiesNV const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorFeaturesEXT(
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *pData);
+#endif
+
 #if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
 void cleanup_VkPhysicalDeviceCooperativeVectorFeaturesNV(
     VkPhysicalDeviceCooperativeVectorFeaturesNV const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesEXT(
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesNV(
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesNV(
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *pData);
 #endif
@@ -4349,6 +4382,11 @@ void cleanup_VkPhysicalDeviceExternalSciSync2FeaturesNV(
 #if VK_HEADER_VERSION >= 241 && VK_NV_external_sci_sync
 void cleanup_VkPhysicalDeviceExternalSciSyncFeaturesNV(
     VkPhysicalDeviceExternalSciSyncFeaturesNV const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_EXT_external_semaphore_drm_syncobj
+void cleanup_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *pData);
 #endif
 
 #if VK_VERSION_1_1
@@ -5482,12 +5520,14 @@ void cleanup_VkPhysicalDevicePointClippingPropertiesKHR(
     VkPhysicalDevicePointClippingPropertiesKHR const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 void cleanup_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 void cleanup_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *pData);
 #endif
@@ -6026,8 +6066,9 @@ void cleanup_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD const *pData);
 #endif
 
-#if VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                        \
-    VK_AMD_shader_early_and_late_fragment_tests
+#if (VK_HEADER_VERSION >= 370 && VK_EXT_shader_early_and_late_fragment_tests) ||                   \
+    (VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                       \
+     VK_AMD_shader_early_and_late_fragment_tests)
 void cleanup_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *pData);
 #endif
@@ -6824,6 +6865,11 @@ void cleanup_VkPhysicalDeviceYcbcrDegammaFeaturesQCOM(
 #if VK_HEADER_VERSION >= 102 && VK_EXT_ycbcr_image_arrays
 void cleanup_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *pData);
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+void cleanup_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *pData);
 #endif
 
 #if VK_HEADER_VERSION >= 315 && VK_EXT_zero_initialize_device_memory
@@ -10215,6 +10261,11 @@ void cleanup_VkXcbSurfaceCreateInfoKHR(VkXcbSurfaceCreateInfoKHR const *pData);
 void cleanup_VkXlibSurfaceCreateInfoKHR(VkXlibSurfaceCreateInfoKHR const *pData);
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+void cleanup_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *pData);
+#endif
+
 #ifdef VK_STRUCT_CLEANUP_CONFIG_MAIN
 
 #include <stdlib.h>
@@ -11290,7 +11341,15 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+  if (pTemp->sType == VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT) {
+    cleanup_VkConvertCooperativeVectorMatrixInfoEXT(
+        (VkConvertCooperativeVectorMatrixInfoEXT const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
   if (pTemp->sType == VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV) {
     cleanup_VkConvertCooperativeVectorMatrixInfoNV(
         (VkConvertCooperativeVectorMatrixInfoNV const *)pData);
@@ -11327,7 +11386,14 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+  if (pTemp->sType == VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT) {
+    cleanup_VkCooperativeVectorPropertiesEXT((VkCooperativeVectorPropertiesEXT const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
   if (pTemp->sType == VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV) {
     cleanup_VkCooperativeVectorPropertiesNV((VkCooperativeVectorPropertiesNV const *)pData);
     return;
@@ -14868,6 +14934,14 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT) {
+    cleanup_VkPhysicalDeviceCooperativeVectorFeaturesEXT(
+        (VkPhysicalDeviceCooperativeVectorFeaturesEXT const *)pData);
+    return;
+  }
+#endif
+
 #if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV) {
     cleanup_VkPhysicalDeviceCooperativeVectorFeaturesNV(
@@ -14876,7 +14950,15 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT) {
+    cleanup_VkPhysicalDeviceCooperativeVectorPropertiesEXT(
+        (VkPhysicalDeviceCooperativeVectorPropertiesEXT const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV) {
     cleanup_VkPhysicalDeviceCooperativeVectorPropertiesNV(
         (VkPhysicalDeviceCooperativeVectorPropertiesNV const *)pData);
@@ -15541,6 +15623,15 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SCI_SYNC_FEATURES_NV) {
     cleanup_VkPhysicalDeviceExternalSciSyncFeaturesNV(
         (VkPhysicalDeviceExternalSciSyncFeaturesNV const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_EXT_external_semaphore_drm_syncobj
+  if (pTemp->sType ==
+      VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT) {
+    cleanup_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+        (VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *)pData);
     return;
   }
 #endif
@@ -16987,7 +17078,8 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR) {
     cleanup_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
         (VkPhysicalDevicePortabilitySubsetFeaturesKHR const *)pData);
@@ -16995,7 +17087,8 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR) {
     cleanup_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
         (VkPhysicalDevicePortabilitySubsetPropertiesKHR const *)pData);
@@ -17751,8 +17844,9 @@ void cleanup_vk_struct(void const *pData) {
   }
 #endif
 
-#if VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                        \
-    VK_AMD_shader_early_and_late_fragment_tests
+#if (VK_HEADER_VERSION >= 370 && VK_EXT_shader_early_and_late_fragment_tests) ||                   \
+    (VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                       \
+     VK_AMD_shader_early_and_late_fragment_tests)
   if (pTemp->sType ==
       VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT) {
     cleanup_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
@@ -18818,6 +18912,14 @@ void cleanup_vk_struct(void const *pData) {
   if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_ARRAYS_FEATURES_EXT) {
     cleanup_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
         (VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *)pData);
+    return;
+  }
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+  if (pTemp->sType == VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV) {
+    cleanup_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+        (VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *)pData);
     return;
   }
 #endif
@@ -23342,6 +23444,14 @@ void cleanup_vk_struct(void const *pData) {
     return;
   }
 #endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+  if (pTemp->sType == VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV) {
+    cleanup_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+        (VkYcbcrImageMipmapsImageFormatPropertiesNV const *)pData);
+    return;
+  }
+#endif
 }
 
 #if (VK_HEADER_VERSION >= 162 && VK_KHR_acceleration_structure) ||                                 \
@@ -25427,7 +25537,33 @@ void cleanup_VkConformanceVersionKHR(VkConformanceVersionKHR const *pData) {}
 void cleanup_VkConformanceVersionKHR(VkConformanceVersionKHR const *pData) {}
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkConvertCooperativeVectorMatrixInfoEXT(
+    VkConvertCooperativeVectorMatrixInfoEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+
+  // pDstSize
+  free((void *)pData->pDstSize);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkConvertCooperativeVectorMatrixInfoNV(
+    VkConvertCooperativeVectorMatrixInfoNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+
+  // pDstSize
+  free((void *)pData->pDstSize);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkConvertCooperativeVectorMatrixInfoNV(
     VkConvertCooperativeVectorMatrixInfoNV const *pData) {
   // pNext
@@ -25477,7 +25613,25 @@ void cleanup_VkCooperativeMatrixPropertiesNV(VkCooperativeMatrixPropertiesNV con
 }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkCooperativeVectorPropertiesEXT(VkCooperativeVectorPropertiesEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkCooperativeVectorPropertiesNV(VkCooperativeVectorPropertiesNV const *pData) {
   // pNext
   if (pData->pNext != NULL)
@@ -32248,6 +32402,16 @@ void cleanup_VkPhysicalDeviceCooperativeMatrixPropertiesNV(
 }
 #endif
 
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorFeaturesEXT(
+    VkPhysicalDeviceCooperativeVectorFeaturesEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
 #if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
 void cleanup_VkPhysicalDeviceCooperativeVectorFeaturesNV(
     VkPhysicalDeviceCooperativeVectorFeaturesNV const *pData) {
@@ -32258,7 +32422,27 @@ void cleanup_VkPhysicalDeviceCooperativeVectorFeaturesNV(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 307 && VK_NV_cooperative_vector
+#if VK_HEADER_VERSION >= 370 && VK_EXT_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesEXT(
+    VkPhysicalDeviceCooperativeVectorPropertiesEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 307 && VK_HEADER_VERSION <= 369 && VK_NV_cooperative_vector
+void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesNV(
+    VkPhysicalDeviceCooperativeVectorPropertiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_cooperative_vector
 void cleanup_VkPhysicalDeviceCooperativeVectorPropertiesNV(
     VkPhysicalDeviceCooperativeVectorPropertiesNV const *pData) {
   // pNext
@@ -33210,6 +33394,16 @@ void cleanup_VkPhysicalDeviceExternalSciSync2FeaturesNV(
 #if VK_HEADER_VERSION >= 241 && VK_NV_external_sci_sync
 void cleanup_VkPhysicalDeviceExternalSciSyncFeaturesNV(
     VkPhysicalDeviceExternalSciSyncFeaturesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_EXT_external_semaphore_drm_syncobj
+void cleanup_VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT(
+    VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
@@ -35526,7 +35720,8 @@ void cleanup_VkPhysicalDevicePointClippingPropertiesKHR(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 void cleanup_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
     VkPhysicalDevicePortabilitySubsetFeaturesKHR const *pData) {
   // pNext
@@ -35536,7 +35731,8 @@ void cleanup_VkPhysicalDevicePortabilitySubsetFeaturesKHR(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 154 && VK_KHR_portability_subset && VK_ENABLE_BETA_EXTENSIONS
+#if VK_HEADER_VERSION >= 154 && VK_HEADER_VERSION <= 369 && VK_KHR_portability_subset &&           \
+    VK_ENABLE_BETA_EXTENSIONS
 void cleanup_VkPhysicalDevicePortabilitySubsetPropertiesKHR(
     VkPhysicalDevicePortabilitySubsetPropertiesKHR const *pData) {
   // pNext
@@ -36610,8 +36806,9 @@ void cleanup_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(
 }
 #endif
 
-#if VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                        \
-    VK_AMD_shader_early_and_late_fragment_tests
+#if (VK_HEADER_VERSION >= 370 && VK_EXT_shader_early_and_late_fragment_tests) ||                   \
+    (VK_HEADER_VERSION >= 214 && VK_HEADER_VERSION <= 214 &&                                       \
+     VK_AMD_shader_early_and_late_fragment_tests)
 void cleanup_VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT(
     VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT const *pData) {
   // pNext
@@ -38224,6 +38421,16 @@ void cleanup_VkPhysicalDeviceYcbcrDegammaFeaturesQCOM(
 #if VK_HEADER_VERSION >= 102 && VK_EXT_ycbcr_image_arrays
 void cleanup_VkPhysicalDeviceYcbcrImageArraysFeaturesEXT(
     VkPhysicalDeviceYcbcrImageArraysFeaturesEXT const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+void cleanup_VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV(
+    VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV const *pData) {
   // pNext
   if (pData->pNext != NULL)
     cleanup_vk_struct(pData->pNext);
@@ -46905,6 +47112,16 @@ void cleanup_VkXlibSurfaceCreateInfoKHR(VkXlibSurfaceCreateInfoKHR const *pData)
 
   // dpy
   free((void *)pData->dpy);
+}
+#endif
+
+#if VK_HEADER_VERSION >= 370 && VK_NV_ycbcr_image_mipmaps
+void cleanup_VkYcbcrImageMipmapsImageFormatPropertiesNV(
+    VkYcbcrImageMipmapsImageFormatPropertiesNV const *pData) {
+  // pNext
+  if (pData->pNext != NULL)
+    cleanup_vk_struct(pData->pNext);
+  free((void *)pData->pNext);
 }
 #endif
 
