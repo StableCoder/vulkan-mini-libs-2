@@ -38,12 +38,12 @@ _Static_assert(VK_HEADER_VERSION >= 72,
                "VK_HEADER_VERSION  is lower than the minimum supported version (v72)");
 #endif
 
-#if VK_HEADER_VERSION > 371
+#if VK_HEADER_VERSION > 372
 #if _MSC_VER
 #pragma message(                                                                                   \
-    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v371)")
+    __FILE__ ": warning: VK_HEADER_VERSION is higher than what the header fully supports (v372)")
 #else
-#warning "VK_HEADER_VERSION is higher than what the header fully supports (v371)"
+#warning "VK_HEADER_VERSION is higher than what the header fully supports (v372)"
 #endif
 #endif
 
@@ -9112,7 +9112,7 @@ static int32_t const VkVendorIdValues[10] = {
     0x10009, // APEX
 };
 
-static char const *const VkDriverIdStrings[50] = {
+static char const *const VkDriverIdStrings[51] = {
     "AMD_PROPRIETARY_KHR",           // 1
     "AMD_OPEN_SOURCE_KHR",           // 2
     "MESA_RADV_KHR",                 // 3
@@ -9163,9 +9163,10 @@ static char const *const VkDriverIdStrings[50] = {
     "MOMOTEN",                       // 34
     "AURORA_BOREALIS",               // 35
     "MESA_DORAJI",                   // 36
+    "MESA_ETNAVK",                   // 37
 };
 
-static int32_t const VkDriverIdValues[50] = {
+static int32_t const VkDriverIdValues[51] = {
     1,  // AMD_PROPRIETARY_KHR
     2,  // AMD_OPEN_SOURCE_KHR
     3,  // MESA_RADV_KHR
@@ -9216,6 +9217,7 @@ static int32_t const VkDriverIdValues[50] = {
     34, // MOMOTEN
     35, // AURORA_BOREALIS
     36, // MESA_DORAJI
+    37, // MESA_ETNAVK
 };
 
 static char const *const VkShadingRatePaletteEntryNVStrings[12] = {
@@ -10735,7 +10737,7 @@ static ValueSet const cValueSets[449] = {
     {"VkHdrSmpteSt209450PowerPreferenceGOOGLE", VkHdrSmpteSt209450PowerPreferenceGOOGLEStrings,
      VkHdrSmpteSt209450PowerPreferenceGOOGLEValues, 2, ENUM_TYPE_ENUM},
     {"VkVendorId", VkVendorIdStrings, VkVendorIdValues, 10, ENUM_TYPE_ENUM},
-    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 50, ENUM_TYPE_ENUM},
+    {"VkDriverId", VkDriverIdStrings, VkDriverIdValues, 51, ENUM_TYPE_ENUM},
     {"VkShadingRatePaletteEntryNV", VkShadingRatePaletteEntryNVStrings,
      VkShadingRatePaletteEntryNVValues, 12, ENUM_TYPE_ENUM},
     {"VkCoarseSampleOrderTypeNV", VkCoarseSampleOrderTypeNVStrings, VkCoarseSampleOrderTypeNVValues,
