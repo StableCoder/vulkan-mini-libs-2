@@ -37,13 +37,13 @@ _Static_assert((XR_CURRENT_API_VERSION & 0xffffffffULL) >= 0,
                "XR_CURRENT_API_VERSION is lower than the minimum supported version (v0)");
 #endif
 
-#if (XR_CURRENT_API_VERSION & 0xffffffffULL) > 65
+#if (XR_CURRENT_API_VERSION & 0xffffffffULL) > 67
 #if _MSC_VER
 #pragma message(                                                                                   \
     __FILE__                                                                                       \
-    ": warning: XR_CURRENT_API_VERSION is higher than what the header fully supports (v65)")
+    ": warning: XR_CURRENT_API_VERSION is higher than what the header fully supports (v67)")
 #else
-#warning "XR_CURRENT_API_VERSION is higher than what the header fully supports (v65)"
+#warning "XR_CURRENT_API_VERSION is higher than what the header fully supports (v67)"
 #endif
 #endif
 
@@ -305,6 +305,10 @@ char const *XrResult_to_string(XrResult result) {
     return "XR_ERROR_RENDER_MODEL_GLTF_EXTENSION_REQUIRED_EXT";
   case -1000301000:
     return "XR_ERROR_NOT_INTERACTION_RENDER_MODEL_EXT";
+  case -1000303000:
+    return "XR_ERROR_IMAGE_TARGET_TRACKING_MODE_UNSUPPORTED_QCOM";
+  case -1000303001:
+    return "XR_ERROR_IMAGE_TARGET_FORMAT_UNSUPPORTED_QCOM";
   case -1000306000:
     return "XR_ERROR_HINT_ALREADY_SET_QCOM";
   case -1000319000:
@@ -391,6 +395,12 @@ char const *XrResult_to_string(XrResult result) {
     return "XR_ERROR_SPATIAL_CAPABILITY_CONFIGURATION_INVALID_EXT";
   case -1000740006:
     return "XR_ERROR_SPATIAL_COMPONENT_NOT_ENABLED_EXT";
+  case -1000750000:
+    return "XR_ERROR_PLATFORM_ACCOUNT_NOT_SIGNED_IN_BD";
+  case -1000750001:
+    return "XR_ERROR_PLATFORM_AUTHORIZATION_REQUIRED_BD";
+  case -1000750002:
+    return "XR_ERROR_PLATFORM_IDENTITY_INVALIDATED_BD";
   case -1000755000:
     return "XR_ERROR_CAMERA_UNAVAILABLE_BD";
   case -1000755001:
